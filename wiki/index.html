@@ -2,6 +2,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Plus Ten Legends Wiki · Plus Ten Legends Wiki</title>
 <meta name="description" content="Everything about the game, from the first slime to R+30: how fights are calculated, what every skill does and what the anvil really gives you.">
+<link rel="alternate" hreflang="tr" href="../tr/wiki/">
 <style>
 :root{--bg:#f7f4ee;--panel:#fffdf8;--fg:#1f1b16;--muted:#6d6457;--line:#e3dccf;--accent:#9a5b13;--accent-soft:#f3e6d2;
 --good:#2f7a3d;--bad:#a33b2b;--great:#9a5b13;--code:#f0ebe1}
@@ -12,8 +13,10 @@ body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-appl
 a{color:var(--accent)}a:hover{text-decoration-thickness:2px}
 header.top{border-bottom:1px solid var(--line);background:var(--panel)}
 .wrap{max-width:980px;margin:0 auto;padding:0 16px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .brand{display:flex;align-items:center;gap:10px;padding:14px 0 6px;font-weight:700;font-size:18px;color:var(--fg);text-decoration:none}
 .brand small{font-weight:500;color:var(--muted);font-size:14px}
+.lang{font-size:14px;padding:4px 10px;border:1px solid var(--line);border-radius:999px;text-decoration:none;white-space:nowrap;margin-top:8px}
 nav.wiki{display:flex;gap:4px;overflow-x:auto;padding:6px 0 10px;scrollbar-width:thin}
 nav.wiki a{white-space:nowrap;padding:6px 12px;border-radius:999px;text-decoration:none;color:var(--fg);font-size:14px;border:1px solid transparent}
 nav.wiki a:hover{border-color:var(--line)}nav.wiki a[aria-current]{background:var(--accent-soft);color:var(--accent);font-weight:600}
@@ -36,7 +39,6 @@ a.card:hover{border-color:var(--accent)}
 .card b{display:block;font-size:16px;margin-bottom:4px}.card span{color:var(--muted);font-size:14px}
 .formula{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font:14px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:auto;white-space:pre}
 code{background:var(--code);padding:1px 5px;border-radius:5px;font-size:.92em}
-.note{border-left:3px solid var(--accent);background:var(--accent-soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:16px 0}
 img.px{image-rendering:pixelated;vertical-align:middle}
 .ic{display:inline-flex;align-items:center;gap:8px}
 .tag{white-space:nowrap;display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted);margin-left:4px}
@@ -50,20 +52,19 @@ img.px{image-rendering:pixelated;vertical-align:middle}
 .class-head img{border-radius:10px;background:var(--code);border:1px solid var(--line)}
 footer.site{border-top:1px solid var(--line);color:var(--muted);font-size:13px;padding:20px 0 40px}
 </style></head><body>
-<header class="top"><div class="wrap"><a class="brand" href=""><img src="img/sword_t6.png" alt="" width="28" height="28" class="px" loading="lazy">Plus Ten Legends <small>Wiki</small></a>
-<nav class="wiki" aria-label="Wiki"><a href="" aria-current="page">Overview</a><a href="combat/">Combat</a><a href="classes/">Classes</a><a href="skills/">Skills</a><a href="items/">Items</a><a href="upgrading/">Upgrading</a><a href="world/">World</a><a href="arena/">Arena</a></nav></div></header>
+<header class="top"><div class="wrap"><div class="bar"><a class="brand" href="../wiki/"><img src="../wiki/img/sword_t6.png" alt="" width="28" height="28" class="px" loading="lazy">Plus Ten Legends <small>Wiki</small></a>
+<a class="lang" href="../tr/wiki/" hreflang="tr" lang="tr">Türkçe</a></div>
+<nav class="wiki" aria-label="Wiki"><a href="../wiki/" aria-current="page">Overview</a><a href="../wiki/combat/">Combat</a><a href="../wiki/classes/">Classes</a><a href="../wiki/skills/">Skills</a><a href="../wiki/items/">Items</a><a href="../wiki/upgrading/">Upgrading</a><a href="../wiki/world/">World</a><a href="../wiki/arena/">Arena</a></nav></div></header>
 <main class="wrap"><h1>Plus Ten Legends Wiki</h1><p class="lede">Everything about the game, from the first slime to R+30: how fights are calculated, what every skill does and what the anvil really gives you.</p>
 <p>Plus Ten Legends is an idle fantasy RPG for phones. Your hero farms monsters on their own, even while the game is closed,
 and brings back coins, EXP, scrolls and gear. You decide where to fight, how to spend stat and skill points, and, most of all,
-how far to push your gear on the anvil. Every upgrade can succeed or burn the item for good. A <b>+10</b> weapon is a trophy.</p>
-<div class="cards"><a class="card" href="combat/"><b>How combat works</b><span>Turn order, hit chance, the damage formula, weapon speed, skills and potions.</span></a><a class="card" href="classes/"><b>Classes</b><span>Warrior, Rogue, Mage and Priest: stats, job changes and how they grow.</span></a><a class="card" href="skills/"><b>Skills</b><span>Every skill and rank, the skill trees and when each one unlocks.</span></a><a class="card" href="items/"><b>Items</b><span>Gear tiers, grades, armor sets, dungeon relics and Legendary items.</span></a><a class="card" href="upgrading/"><b>Upgrading</b><span>The anvil: success chances from +1 to R+30, scrolls, Luck Stones and burning.</span></a><a class="card" href="world/"><b>World</b><span>Farm maps, monsters, champions, bosses, dungeons and the Trial Spire.</span></a><a class="card" href="arena/"><b>Arena & leagues</b><span>1v1 PvP, rating, leagues, tickets and honor.</span></a></div>
-<h2>The game loop</h2>
+how far to push your gear on the anvil. Every upgrade can succeed or burn the item for good. A <b>+10</b> weapon is a trophy.</p><div class="cards"><a class="card" href="combat/"><b>How combat works</b><span>Turn order, hit chance, the damage formula, weapon speed, skills and potions.</span></a><a class="card" href="classes/"><b>Classes</b><span>Warrior, Rogue, Mage and Priest: stats, job changes and how they grow.</span></a><a class="card" href="skills/"><b>Skills</b><span>Every skill and rank, the skill trees and when each one unlocks.</span></a><a class="card" href="items/"><b>Items</b><span>Gear tiers, grades, armor sets, dungeon relics and Legendary items.</span></a><a class="card" href="upgrading/"><b>Upgrading</b><span>The anvil: success chances from +1 to R+30, scrolls, Luck Stones and burning.</span></a><a class="card" href="world/"><b>World</b><span>Farm maps, monsters, champions, bosses, dungeons and the Trial Spire.</span></a><a class="card" href="arena/"><b>Arena & leagues</b><span>1v1 PvP, rating, leagues, tickets and honor.</span></a></div><h2>The game loop</h2>
 <ol>
 <li><b>Farm.</b> Pick a map. Your hero fights its monsters automatically, one after another, and drinks potions when HP gets low.
 Offline time counts too (up to 8 hours, 12 with VIP).</li>
-<li><b>Grow.</b> Each level gives 3 stat points; from level 10
-each level also gives 2 skill points. Change job at level 10
-and become a master at level 60. The level cap is 83.</li>
+<li><b>Grow.</b> Each level gives 3 stat points; from level 10 each level also gives
+2 skill points. Change job at level 10 and become a master at level 60.
+The level cap is 83.</li>
 <li><b>Upgrade.</b> Take your gear to the anvil. Low levels are safe; high levels are a gamble.</li>
 <li><b>Fight.</b> Test your hero in the arena against other players, climb the leagues, clear dungeons, the Trial Spire and bosses.</li>
 </ol>
@@ -71,9 +72,8 @@ and become a master at level 60. The level cap is 83.</li>
 <ul>
 <li>Fights are fully automatic and turn based. What wins them is your build: stats, skills and gear.</li>
 <li>Only arena fights and leaderboards need the internet. Arena fights are calculated on the server, so everyone plays by the same rules.</li>
-<li>Your character has one of two nations, Iron Crown or Ash Clans. The nation is your look and your side;
+<li>Your character belongs to one of two nations, Iron Crown or Ash Clans. The nation is your look and your side;
 it does not change your stats.</li>
 </ul></main>
-<footer class="site"><div class="wrap">Numbers on these pages are generated from the game's rules code and match the current version.
-· <a href="../">Home</a> · <a href="../privacy/">Privacy</a> · <a href="../terms/">Terms</a></div></footer>
+<footer class="site"><div class="wrap">Numbers on these pages are generated from the game's rules code and match the current version. · <a href="../">Home</a> · <a href="../privacy/">Privacy</a> · <a href="../terms/">Terms</a></div></footer>
 </body></html>
