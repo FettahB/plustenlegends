@@ -1,0 +1,78 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arena &amp; leagues · Plus Ten Legends Wiki</title>
+<meta name="description" content="How 1v1 arena fights, rating changes, leagues, tickets and honor work.">
+<style>
+:root{--bg:#f7f4ee;--panel:#fffdf8;--fg:#1f1b16;--muted:#6d6457;--line:#e3dccf;--accent:#9a5b13;--accent-soft:#f3e6d2;
+--good:#2f7a3d;--bad:#a33b2b;--great:#9a5b13;--code:#f0ebe1}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14120e;--panel:#1c1914;--fg:#ece6da;--muted:#a69d8d;
+--line:#353026;--accent:#e2a456;--accent-soft:#33281a;--good:#7cc58a;--bad:#e5806f;--great:#e2a456;--code:#26221b}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent)}a:hover{text-decoration-thickness:2px}
+header.top{border-bottom:1px solid var(--line);background:var(--panel)}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+.brand{display:flex;align-items:center;gap:10px;padding:14px 0 6px;font-weight:700;font-size:18px;color:var(--fg);text-decoration:none}
+.brand small{font-weight:500;color:var(--muted);font-size:14px}
+nav.wiki{display:flex;gap:4px;overflow-x:auto;padding:6px 0 10px;scrollbar-width:thin}
+nav.wiki a{white-space:nowrap;padding:6px 12px;border-radius:999px;text-decoration:none;color:var(--fg);font-size:14px;border:1px solid transparent}
+nav.wiki a:hover{border-color:var(--line)}nav.wiki a[aria-current]{background:var(--accent-soft);color:var(--accent);font-weight:600}
+main{padding:28px 0 64px}
+h1{font-size:32px;line-height:1.15;margin:0 0 8px;letter-spacing:-.01em}
+.lede{font-size:18px;color:var(--muted);margin:0 0 24px;max-width:62ch}
+h2{font-size:22px;margin:44px 0 10px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:17px;margin:28px 0 8px}
+p,li{max-width:72ch}
+.tbl{overflow-x:auto;margin:12px 0 18px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:8px 10px;text-align:left;vertical-align:middle;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:600;background:var(--code)}
+td{font-variant-numeric:tabular-nums}
+.num td:not(:first-child),.num th:not(:first-child){text-align:right}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin:16px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--fg);display:block}
+a.card:hover{border-color:var(--accent)}
+.card b{display:block;font-size:16px;margin-bottom:4px}.card span{color:var(--muted);font-size:14px}
+.formula{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font:14px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:auto;white-space:pre}
+code{background:var(--code);padding:1px 5px;border-radius:5px;font-size:.92em}
+.note{border-left:3px solid var(--accent);background:var(--accent-soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:16px 0}
+img.px{image-rendering:pixelated;vertical-align:middle}
+.ic{display:inline-flex;align-items:center;gap:8px}
+.tag{white-space:nowrap;display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted);margin-left:4px}
+.g1{color:#3d7bd8}.g2{color:#c9a227}.g3{color:#2fa37a}.g4{color:#c0563a}
+@media (prefers-color-scheme:dark){.g1{color:#7fb0ff}.g2{color:#f0cf5a}.g3{color:#6fd6ac}.g4{color:#ff9a7a}}
+.hp{display:inline-block;height:6px;border-radius:3px;background:var(--good);vertical-align:middle;margin-right:6px}
+.hpb{background:var(--bad)}
+.great{color:var(--great);font-weight:700}.miss{color:var(--muted);font-style:italic}
+.toc{columns:2;column-gap:24px;padding-left:18px}@media(max-width:600px){.toc{columns:1}h1{font-size:26px}}
+.class-head{display:flex;gap:16px;align-items:center;margin-top:24px}
+.class-head img{border-radius:10px;background:var(--code);border:1px solid var(--line)}
+footer.site{border-top:1px solid var(--line);color:var(--muted);font-size:13px;padding:20px 0 40px}
+</style></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="../"><img src="../img/sword_t6.png" alt="" width="28" height="28" class="px" loading="lazy">Plus Ten Legends <small>Wiki</small></a>
+<nav class="wiki" aria-label="Wiki"><a href="../">Overview</a><a href="../combat/">Combat</a><a href="../classes/">Classes</a><a href="../skills/">Skills</a><a href="../items/">Items</a><a href="../upgrading/">Upgrading</a><a href="../world/">World</a><a href="../arena/" aria-current="page">Arena</a></nav></div></header>
+<main class="wrap"><h1>Arena &amp; leagues</h1><p class="lede">How 1v1 arena fights, rating changes, leagues, tickets and honor work.</p>
+<p>The arena is 1v1 PvP. You pick one of three opponents near your rating and the fight plays out automatically with the
+<a href="../combat/">combat rules</a>. Your opponent is not online: you fight a copy of their hero. Fights are calculated on the server.</p>
+<h2 id="tickets">Tickets and honor</h2>
+<ul>
+<li>You get <b>5 tickets</b> a day. Each fight uses one. Rewarded ads can give more.</li>
+<li>A win pays <b>20 honor</b>, a loss 5. Spend honor at the honor shop on Blessed Scrolls, Luck Stones and potions.</li>
+<li>Each side brings 3 HP and 3 MP potions to the fight.</li>
+</ul>
+<h2 id="rating">Rating</h2>
+<p>Everyone starts at <b>1,000</b>. The rating works like chess Elo: beating a stronger opponent gives more, losing to a
+weaker one costs more. The attacker uses K = 32, the defender K = 16, so being attacked moves your
+rating half as much.</p>
+<div class="formula">expected = 1 ÷ (1 + 10^((their rating − your rating) ÷ 400))
+change   = K × (result − expected)              (result: 1 for a win, 0 for a loss)</div>
+<div class="tbl num"><table><thead><tr><th>Their rating − yours</th><th>Your expected win</th><th>Win</th><th>Loss</th></tr></thead><tbody><tr><td>-400</td><td>91%</td><td>+3</td><td>-29</td></tr><tr><td>-200</td><td>76%</td><td>+8</td><td>-24</td></tr><tr><td>0</td><td>50%</td><td>+16</td><td>-16</td></tr><tr><td>+200</td><td>24%</td><td>+24</td><td>-8</td></tr><tr><td>+400</td><td>9%</td><td>+29</td><td>-3</td></tr></tbody></table></div>
+<p>Fights against practice bots (used when nobody is near your rating) count at K = 16.</p>
+<h2 id="leagues">Leagues</h2>
+<div class="tbl"><table><thead><tr><th>League</th><th>Rating</th></tr></thead><tbody><tr><td><span class="ic"><img src="../img/rank_1.png" alt="Bronze" width="28" height="28" class="px" loading="lazy">Bronze</span></td><td>below 1,200</td></tr><tr><td><span class="ic"><img src="../img/rank_2.png" alt="Silver" width="28" height="28" class="px" loading="lazy">Silver</span></td><td>1,200</td></tr><tr><td><span class="ic"><img src="../img/rank_3.png" alt="Gold" width="28" height="28" class="px" loading="lazy">Gold</span></td><td>1,400</td></tr><tr><td><span class="ic"><img src="../img/rank_4.png" alt="Platinum" width="28" height="28" class="px" loading="lazy">Platinum</span></td><td>1,600</td></tr><tr><td><span class="ic"><img src="../img/rank_5.png" alt="Diamond" width="28" height="28" class="px" loading="lazy">Diamond</span></td><td>1,800</td></tr></tbody></table></div>
+<p>At the end of a season every rating moves halfway back to 1,000 (for example 1,800 becomes 1,400),
+and season rewards are sent by mail according to your league.</p></main>
+<footer class="site"><div class="wrap">Numbers on these pages are generated from the game's rules code and match the current version.
+· <a href="../../">Home</a> · <a href="../../privacy/">Privacy</a> · <a href="../../terms/">Terms</a></div></footer>
+</body></html>
