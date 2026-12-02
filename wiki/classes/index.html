@@ -1,0 +1,88 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Classes · Plus Ten Legends Wiki</title>
+<meta name="description" content="Warrior, Rogue, Mage and Priest: what each stat does, job changes and how strong each class gets by level.">
+<style>
+:root{--bg:#f7f4ee;--panel:#fffdf8;--fg:#1f1b16;--muted:#6d6457;--line:#e3dccf;--accent:#9a5b13;--accent-soft:#f3e6d2;
+--good:#2f7a3d;--bad:#a33b2b;--great:#9a5b13;--code:#f0ebe1}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14120e;--panel:#1c1914;--fg:#ece6da;--muted:#a69d8d;
+--line:#353026;--accent:#e2a456;--accent-soft:#33281a;--good:#7cc58a;--bad:#e5806f;--great:#e2a456;--code:#26221b}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent)}a:hover{text-decoration-thickness:2px}
+header.top{border-bottom:1px solid var(--line);background:var(--panel)}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+.brand{display:flex;align-items:center;gap:10px;padding:14px 0 6px;font-weight:700;font-size:18px;color:var(--fg);text-decoration:none}
+.brand small{font-weight:500;color:var(--muted);font-size:14px}
+nav.wiki{display:flex;gap:4px;overflow-x:auto;padding:6px 0 10px;scrollbar-width:thin}
+nav.wiki a{white-space:nowrap;padding:6px 12px;border-radius:999px;text-decoration:none;color:var(--fg);font-size:14px;border:1px solid transparent}
+nav.wiki a:hover{border-color:var(--line)}nav.wiki a[aria-current]{background:var(--accent-soft);color:var(--accent);font-weight:600}
+main{padding:28px 0 64px}
+h1{font-size:32px;line-height:1.15;margin:0 0 8px;letter-spacing:-.01em}
+.lede{font-size:18px;color:var(--muted);margin:0 0 24px;max-width:62ch}
+h2{font-size:22px;margin:44px 0 10px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:17px;margin:28px 0 8px}
+p,li{max-width:72ch}
+.tbl{overflow-x:auto;margin:12px 0 18px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:8px 10px;text-align:left;vertical-align:middle;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:600;background:var(--code)}
+td{font-variant-numeric:tabular-nums}
+.num td:not(:first-child),.num th:not(:first-child){text-align:right}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin:16px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--fg);display:block}
+a.card:hover{border-color:var(--accent)}
+.card b{display:block;font-size:16px;margin-bottom:4px}.card span{color:var(--muted);font-size:14px}
+.formula{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font:14px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:auto;white-space:pre}
+code{background:var(--code);padding:1px 5px;border-radius:5px;font-size:.92em}
+.note{border-left:3px solid var(--accent);background:var(--accent-soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:16px 0}
+img.px{image-rendering:pixelated;vertical-align:middle}
+.ic{display:inline-flex;align-items:center;gap:8px}
+.tag{white-space:nowrap;display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted);margin-left:4px}
+.g1{color:#3d7bd8}.g2{color:#c9a227}.g3{color:#2fa37a}.g4{color:#c0563a}
+@media (prefers-color-scheme:dark){.g1{color:#7fb0ff}.g2{color:#f0cf5a}.g3{color:#6fd6ac}.g4{color:#ff9a7a}}
+.hp{display:inline-block;height:6px;border-radius:3px;background:var(--good);vertical-align:middle;margin-right:6px}
+.hpb{background:var(--bad)}
+.great{color:var(--great);font-weight:700}.miss{color:var(--muted);font-style:italic}
+.toc{columns:2;column-gap:24px;padding-left:18px}@media(max-width:600px){.toc{columns:1}h1{font-size:26px}}
+.class-head{display:flex;gap:16px;align-items:center;margin-top:24px}
+.class-head img{border-radius:10px;background:var(--code);border:1px solid var(--line)}
+footer.site{border-top:1px solid var(--line);color:var(--muted);font-size:13px;padding:20px 0 40px}
+</style></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="../"><img src="../img/sword_t6.png" alt="" width="28" height="28" class="px" loading="lazy">Plus Ten Legends <small>Wiki</small></a>
+<nav class="wiki" aria-label="Wiki"><a href="../">Overview</a><a href="../combat/">Combat</a><a href="../classes/" aria-current="page">Classes</a><a href="../skills/">Skills</a><a href="../items/">Items</a><a href="../upgrading/">Upgrading</a><a href="../world/">World</a><a href="../arena/">Arena</a></nav></div></header>
+<main class="wrap"><h1>Classes</h1><p class="lede">Warrior, Rogue, Mage and Priest: what each stat does, job changes and how strong each class gets by level.</p><p>Pick one of four classes when you create your hero. Each has its own main stat, weapon, skill trees and job titles.
+You start with 10 free stat points and get 3 more every level.</p>
+<h2>The five stats</h2>
+<div class="tbl"><table><thead><tr><th>Stat</th><th>What it does</th></tr></thead><tbody><tr><td>STR</td><td>Attack for Warriors, and for Priests who put more into STR than MP.</td></tr><tr><td>HP</td><td>Max HP. Warriors and Rogues also draw their MP bar from HP.</td></tr><tr><td>DEX</td><td>Attack for Rogues. For everyone: Hit rate, Evasion rate and Speed (who acts first).</td></tr><tr><td>INT</td><td>Max MP for Mages and Priests.</td></tr><tr><td>MP</td><td>Attack (spell power) for Mages, and for Priests who put more into MP than STR.</td></tr></tbody></table></div>
+<h2>Jobs</h2>
+<div class="tbl"><table><thead><tr><th>Class</th><th>Level 1</th><th>Level 10 (3,000 coins)</th><th>Level 60 (500,000 coins)</th></tr></thead><tbody><tr><td>Warrior</td><td>Warrior</td><td>Vanguard</td><td>Champion</td></tr><tr><td>Rogue</td><td>Rogue</td><td>Hunter</td><td>Shadowblade</td></tr><tr><td>Mage</td><td>Mage</td><td>Elementalist</td><td>Archmage</td></tr><tr><td>Priest</td><td>Priest</td><td>Cleric</td><td>Hierophant</td></tr></tbody></table></div>
+<p>The first job opens the three class skill trees and raises your class coefficients. The master job opens the master tree.</p><h2 id="warrior">Warrior</h2>
+<div class="class-head"><img src="../img/warrior_human_portrait.png" alt="Warrior" width="72" height="72" class="px" loading="lazy"><div><p style="margin:0">Tough melee fighter. High HP and armor.</p>
+<p style="margin:4px 0 0;color:var(--muted)">Main stat: <b>STR</b> · Weapon: <b>Sword</b> + shield · Trees: Warlord, Guardian, Berserker</p></div></div>
+<div class="tbl num"><table><thead><tr><th>Starting stats</th><th>STR</th><th>HP</th><th>DEX</th><th>INT</th><th>MP</th></tr></thead><tbody><tr><td>Level 1</td><td>65</td><td>65</td><td>60</td><td>50</td><td>50</td></tr></tbody></table></div>
+<p>A typical build (two thirds of the points in the main stat, one third in HP, gear of the level at Magic +6 from level 10):</p>
+<div class="tbl num"><table><thead><tr><th></th><th>Max HP</th><th>Max MP</th><th>Attack</th><th>Defense</th><th>Hit</th><th>Evasion</th><th>Speed</th></tr></thead><tbody><tr><td>Lv 1 Warrior</td><td>28</td><td>28</td><td>17</td><td>36</td><td>16,500</td><td>16,500</td><td>66</td></tr><tr><td>Lv 10 Vanguard</td><td>159</td><td>159</td><td>73</td><td>108</td><td>192,500</td><td>141,400</td><td>83</td></tr><tr><td>Lv 30 Vanguard</td><td>852</td><td>852</td><td>240</td><td>206</td><td>587,500</td><td>425,800</td><td>107</td></tr><tr><td>Lv 60 Champion</td><td>4,030</td><td>4,030</td><td>1,512</td><td>447</td><td>2,740,000</td><td>992,800</td><td>151</td></tr><tr><td>Lv 83 Champion</td><td>7,857</td><td>7,857</td><td>2,756</td><td>562</td><td>4,201,500</td><td>1,518,940</td><td>184</td></tr></tbody></table></div><h2 id="rogue">Rogue</h2>
+<div class="class-head"><img src="../img/rogue_human_portrait.png" alt="Rogue" width="72" height="72" class="px" loading="lazy"><div><p style="margin:0">Fast archer and assassin. High crit and dodge.</p>
+<p style="margin:4px 0 0;color:var(--muted)">Main stat: <b>DEX</b> · Weapon: <b>Bow</b> · Trees: Marksman, Assassin, Shadow</p></div></div>
+<div class="tbl num"><table><thead><tr><th>Starting stats</th><th>STR</th><th>HP</th><th>DEX</th><th>INT</th><th>MP</th></tr></thead><tbody><tr><td>Level 1</td><td>60</td><td>60</td><td>70</td><td>50</td><td>50</td></tr></tbody></table></div>
+<p>A typical build (two thirds of the points in the main stat, one third in HP, gear of the level at Magic +6 from level 10):</p>
+<div class="tbl num"><table><thead><tr><th></th><th>Max HP</th><th>Max MP</th><th>Attack</th><th>Defense</th><th>Hit</th><th>Evasion</th><th>Speed</th></tr></thead><tbody><tr><td>Lv 1 Rogue</td><td>27</td><td>27</td><td>16</td><td>29</td><td>18,100</td><td>18,100</td><td>82</td></tr><tr><td>Lv 10 Hunter</td><td>138</td><td>153</td><td>78</td><td>90</td><td>331,000</td><td>277,500</td><td>117</td></tr><tr><td>Lv 30 Hunter</td><td>635</td><td>824</td><td>279</td><td>158</td><td>1,369,000</td><td>1,142,500</td><td>181</td></tr><tr><td>Lv 60 Shadowblade</td><td>2,688</td><td>3,946</td><td>1,613</td><td>327</td><td>8,110,000</td><td>3,385,000</td><td>285</td></tr><tr><td>Lv 83 Shadowblade</td><td>4,973</td><td>7,711</td><td>3,076</td><td>398</td><td>14,003,800</td><td>5,840,750</td><td>364</td></tr></tbody></table></div><h2 id="mage">Mage</h2>
+<div class="class-head"><img src="../img/mage_human_portrait.png" alt="Mage" width="72" height="72" class="px" loading="lazy"><div><p style="margin:0">Fire, ice and lightning. Huge damage, low armor.</p>
+<p style="margin:4px 0 0;color:var(--muted)">Main stat: <b>MP</b> · Weapon: <b>Staff</b> · Trees: Fire, Ice, Storm</p></div></div>
+<div class="tbl num"><table><thead><tr><th>Starting stats</th><th>STR</th><th>HP</th><th>DEX</th><th>INT</th><th>MP</th></tr></thead><tbody><tr><td>Level 1</td><td>50</td><td>50</td><td>70</td><td>70</td><td>50</td></tr></tbody></table></div>
+<p>A typical build (two thirds of the points in the main stat, one third in HP, gear of the level at Magic +6 from level 10):</p>
+<div class="tbl num"><table><thead><tr><th></th><th>Max HP</th><th>Max MP</th><th>Attack</th><th>Defense</th><th>Hit</th><th>Evasion</th><th>Speed</th></tr></thead><tbody><tr><td>Lv 1 Mage</td><td>26</td><td>35</td><td>30</td><td>29</td><td>17,500</td><td>17,500</td><td>76</td></tr><tr><td>Lv 10 Elementalist</td><td>120</td><td>206</td><td>114</td><td>90</td><td>134,500</td><td>134,500</td><td>93</td></tr><tr><td>Lv 30 Elementalist</td><td>509</td><td>746</td><td>320</td><td>158</td><td>401,500</td><td>401,500</td><td>117</td></tr><tr><td>Lv 60 Archmage</td><td>2,172</td><td>2,323</td><td>1,575</td><td>327</td><td>919,000</td><td>919,000</td><td>161</td></tr><tr><td>Lv 83 Archmage</td><td>3,908</td><td>3,806</td><td>2,774</td><td>398</td><td>1,391,950</td><td>1,391,950</td><td>194</td></tr></tbody></table></div><h2 id="priest">Priest</h2>
+<div class="class-head"><img src="../img/priest_human_portrait.png" alt="Priest" width="72" height="72" class="px" loading="lazy"><div><p style="margin:0">Heals and blesses. Wins long fights.</p>
+<p style="margin:4px 0 0;color:var(--muted)">Main stat: <b>STR or MP</b> · Weapon: <b>Mace</b> + shield · Trees: Holy, Devotion, Blessing</p></div></div>
+<div class="tbl num"><table><thead><tr><th>Starting stats</th><th>STR</th><th>HP</th><th>DEX</th><th>INT</th><th>MP</th></tr></thead><tbody><tr><td>Level 1</td><td>50</td><td>60</td><td>60</td><td>70</td><td>50</td></tr></tbody></table></div>
+<p>A typical build (two thirds of the points in the main stat, one third in HP, gear of the level at Magic +6 from level 10):</p>
+<div class="tbl num"><table><thead><tr><th></th><th>Max HP</th><th>Max MP</th><th>Attack</th><th>Defense</th><th>Hit</th><th>Evasion</th><th>Speed</th></tr></thead><tbody><tr><td>Lv 1 Priest</td><td>27</td><td>35</td><td>14</td><td>36</td><td>16,500</td><td>16,500</td><td>66</td></tr><tr><td>Lv 10 Cleric</td><td>135</td><td>206</td><td>56</td><td>108</td><td>119,500</td><td>119,500</td><td>83</td></tr><tr><td>Lv 30 Cleric</td><td>597</td><td>746</td><td>178</td><td>188</td><td>356,500</td><td>356,500</td><td>107</td></tr><tr><td>Lv 60 Hierophant</td><td>2,688</td><td>2,189</td><td>1,091</td><td>389</td><td>829,000</td><td>829,000</td><td>151</td></tr><tr><td>Lv 83 Hierophant</td><td>4,973</td><td>3,537</td><td>1,973</td><td>469</td><td>1,267,450</td><td>1,267,450</td><td>184</td></tr></tbody></table></div><h2 id="leveling">Leveling</h2>
+<p>EXP needed for the next level (a selection). The level cap is 83. Falling in battle on the farm
+costs 5% of the EXP gathered in the current level, never a level.</p>
+<div class="tbl num"><table><thead><tr><th>Level</th><th>EXP to next</th></tr></thead><tbody><tr><td>Lv 1 → 2</td><td>900</td></tr><tr><td>Lv 2 → 3</td><td>1,800</td></tr><tr><td>Lv 3 → 4</td><td>2,700</td></tr><tr><td>Lv 4 → 5</td><td>3,600</td></tr><tr><td>Lv 5 → 6</td><td>4,500</td></tr><tr><td>Lv 6 → 7</td><td>5,400</td></tr><tr><td>Lv 7 → 8</td><td>6,300</td></tr><tr><td>Lv 8 → 9</td><td>7,200</td></tr><tr><td>Lv 9 → 10</td><td>8,100</td></tr><tr><td>Lv 10 → 11</td><td>41,000</td></tr><tr><td>Lv 15 → 16</td><td>86,100</td></tr><tr><td>Lv 20 → 21</td><td>146,000</td></tr><tr><td>Lv 25 → 26</td><td>219,000</td></tr><tr><td>Lv 30 → 31</td><td>307,000</td></tr><tr><td>Lv 35 → 36</td><td>394,000</td></tr><tr><td>Lv 40 → 41</td><td>491,000</td></tr><tr><td>Lv 45 → 46</td><td>619,000</td></tr><tr><td>Lv 50 → 51</td><td>760,000</td></tr><tr><td>Lv 55 → 56</td><td>916,000</td></tr><tr><td>Lv 60 → 61</td><td>2,170,000</td></tr><tr><td>Lv 65 → 66</td><td>5,090,000</td></tr><tr><td>Lv 70 → 71</td><td>18,700,000</td></tr><tr><td>Lv 75 → 76</td><td>50,000,000</td></tr><tr><td>Lv 80 → 81</td><td>116,000,000</td></tr></tbody></table></div>
+<p>From level 10, stat points and skill points can be reset for coins: level² × 50 (for example 180,000 at level 60).</p></main>
+<footer class="site"><div class="wrap">Numbers on these pages are generated from the game's rules code and match the current version.
+· <a href="../../">Home</a> · <a href="../../privacy/">Privacy</a> · <a href="../../terms/">Terms</a></div></footer>
+</body></html>

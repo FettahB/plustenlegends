@@ -1,0 +1,185 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How combat works · Plus Ten Legends Wiki</title>
+<meta name="description" content="The exact rules of every fight: who acts first, how hit chance is rolled, the full damage formula and how your hero chooses skills.">
+<style>
+:root{--bg:#f7f4ee;--panel:#fffdf8;--fg:#1f1b16;--muted:#6d6457;--line:#e3dccf;--accent:#9a5b13;--accent-soft:#f3e6d2;
+--good:#2f7a3d;--bad:#a33b2b;--great:#9a5b13;--code:#f0ebe1}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14120e;--panel:#1c1914;--fg:#ece6da;--muted:#a69d8d;
+--line:#353026;--accent:#e2a456;--accent-soft:#33281a;--good:#7cc58a;--bad:#e5806f;--great:#e2a456;--code:#26221b}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent)}a:hover{text-decoration-thickness:2px}
+header.top{border-bottom:1px solid var(--line);background:var(--panel)}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+.brand{display:flex;align-items:center;gap:10px;padding:14px 0 6px;font-weight:700;font-size:18px;color:var(--fg);text-decoration:none}
+.brand small{font-weight:500;color:var(--muted);font-size:14px}
+nav.wiki{display:flex;gap:4px;overflow-x:auto;padding:6px 0 10px;scrollbar-width:thin}
+nav.wiki a{white-space:nowrap;padding:6px 12px;border-radius:999px;text-decoration:none;color:var(--fg);font-size:14px;border:1px solid transparent}
+nav.wiki a:hover{border-color:var(--line)}nav.wiki a[aria-current]{background:var(--accent-soft);color:var(--accent);font-weight:600}
+main{padding:28px 0 64px}
+h1{font-size:32px;line-height:1.15;margin:0 0 8px;letter-spacing:-.01em}
+.lede{font-size:18px;color:var(--muted);margin:0 0 24px;max-width:62ch}
+h2{font-size:22px;margin:44px 0 10px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:17px;margin:28px 0 8px}
+p,li{max-width:72ch}
+.tbl{overflow-x:auto;margin:12px 0 18px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:8px 10px;text-align:left;vertical-align:middle;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:600;background:var(--code)}
+td{font-variant-numeric:tabular-nums}
+.num td:not(:first-child),.num th:not(:first-child){text-align:right}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin:16px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--fg);display:block}
+a.card:hover{border-color:var(--accent)}
+.card b{display:block;font-size:16px;margin-bottom:4px}.card span{color:var(--muted);font-size:14px}
+.formula{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font:14px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:auto;white-space:pre}
+code{background:var(--code);padding:1px 5px;border-radius:5px;font-size:.92em}
+.note{border-left:3px solid var(--accent);background:var(--accent-soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:16px 0}
+img.px{image-rendering:pixelated;vertical-align:middle}
+.ic{display:inline-flex;align-items:center;gap:8px}
+.tag{white-space:nowrap;display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted);margin-left:4px}
+.g1{color:#3d7bd8}.g2{color:#c9a227}.g3{color:#2fa37a}.g4{color:#c0563a}
+@media (prefers-color-scheme:dark){.g1{color:#7fb0ff}.g2{color:#f0cf5a}.g3{color:#6fd6ac}.g4{color:#ff9a7a}}
+.hp{display:inline-block;height:6px;border-radius:3px;background:var(--good);vertical-align:middle;margin-right:6px}
+.hpb{background:var(--bad)}
+.great{color:var(--great);font-weight:700}.miss{color:var(--muted);font-style:italic}
+.toc{columns:2;column-gap:24px;padding-left:18px}@media(max-width:600px){.toc{columns:1}h1{font-size:26px}}
+.class-head{display:flex;gap:16px;align-items:center;margin-top:24px}
+.class-head img{border-radius:10px;background:var(--code);border:1px solid var(--line)}
+footer.site{border-top:1px solid var(--line);color:var(--muted);font-size:13px;padding:20px 0 40px}
+</style></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="../"><img src="../img/sword_t6.png" alt="" width="28" height="28" class="px" loading="lazy">Plus Ten Legends <small>Wiki</small></a>
+<nav class="wiki" aria-label="Wiki"><a href="../">Overview</a><a href="../combat/" aria-current="page">Combat</a><a href="../classes/">Classes</a><a href="../skills/">Skills</a><a href="../items/">Items</a><a href="../upgrading/">Upgrading</a><a href="../world/">World</a><a href="../arena/">Arena</a></nav></div></header>
+<main class="wrap"><h1>How combat works</h1><p class="lede">The exact rules of every fight: who acts first, how hit chance is rolled, the full damage formula and how your hero chooses skills.</p>
+<p>Every fight in the game (arena, dungeons, the Trial Spire and bosses) runs on the same engine. It is deterministic: the
+server and your phone get the same result from the same random seed, which is how arena results can be checked. Farming uses
+a faster average of the same formulas (see <a href="#farming">Farming fights</a>).</p>
+<ul class="toc">
+<li><a href="#turns">Rounds and turn order</a></li><li><a href="#turn">What happens in a turn</a></li>
+<li><a href="#hit">Hit chance: miss, normal, success, great</a></li><li><a href="#damage">The damage formula</a></li>
+<li><a href="#speed">Weapon speed</a></li><li><a href="#skills">How the hero picks a skill</a></li>
+<li><a href="#effects">Buffs, burns, stuns and heals</a></li><li><a href="#end">How a fight ends</a></li>
+<li><a href="#example">A fight, turn by turn</a></li><li><a href="#farming">Farming fights</a></li>
+</ul>
+
+<h2 id="turns">Rounds and turn order</h2>
+<p>A fight lasts at most <b>30 rounds</b>. In each round both fighters take one turn. The fighter with the higher
+<b>Speed</b> goes first; Speed is <code>DEX + level</code>. On a tie, a coin flip decides, every round.</p>
+<p>The game is tuned so an even arena fight lasts about 8 to 15 rounds.</p>
+
+<h2 id="turn">What happens in a turn</h2>
+<ol>
+<li><b>Start of turn.</b> A burn on you deals its damage. A heal over time heals you. Recovery gear (belt: HP, necklace: MP)
+restores a little. Buffs, debuffs and skill cooldowns count down by one.</li>
+<li><b>Stun.</b> If you are stunned, you lose this whole turn (no potion either) and cannot be stunned again for your next
+2 turns.</li>
+<li><b>Potion</b> (free, does not use the turn). Below 40% HP you drink an HP potion
+(+30% of max HP). Otherwise, if you lack the MP for your cheapest skill, you drink an MP potion
+(+40% of max MP). After a potion, the next one waits 3 turns. Arena fighters bring 3 of each.</li>
+<li><b>Action.</b> You use the first skill on your list that is ready (see <a href="#skills">below</a>). If none is ready,
+you make a normal weapon attack.</li>
+</ol>
+
+<h2 id="hit">Hit chance: miss, normal, success, great</h2>
+<p>Every attack, skill or not, rolls one of four outcomes. The chances depend on the attacker's <b>Hit rate</b> against the
+defender's <b>Evasion rate</b>. Both grow with DEX and level (each class has its own coefficients). The game takes the ratio
+<code>Hit ÷ Evasion</code> and softens it with a square root, so doubling your Hit rate does not double your chances.</p>
+<div class="tbl num"><table><thead><tr><th>Hit ÷ Evasion</th><th>Great</th><th>Success</th><th>Normal</th><th>Miss</th><th>Average damage</th></tr></thead><tbody><tr><td>25× or more</td><td>35%</td><td>40%</td><td>23%</td><td>2%</td><td>113%</td></tr><tr><td>9× or more</td><td>25%</td><td>35%</td><td>36%</td><td>4%</td><td>100%</td></tr><tr><td>4× or more</td><td>20%</td><td>30%</td><td>44%</td><td>6%</td><td>92%</td></tr><tr><td>1.56× or more</td><td>15%</td><td>25%</td><td>45%</td><td>15%</td><td>80%</td></tr><tr><td>0.64× or more</td><td>10%</td><td>20%</td><td>45%</td><td>25%</td><td>67%</td></tr><tr><td>0.25× or more</td><td>8%</td><td>17%</td><td>35%</td><td>40%</td><td>53%</td></tr><tr><td>0.11× or more</td><td>6%</td><td>14%</td><td>25%</td><td>55%</td><td>40%</td></tr><tr><td>0.04× or more</td><td>4%</td><td>11%</td><td>15%</td><td>70%</td><td>27%</td></tr><tr><td>below 0.04×</td><td>2%</td><td>8%</td><td>10%</td><td>80%</td><td>17%</td></tr></tbody></table></div>
+<p>Each outcome multiplies the damage by a random amount:</p>
+<div class="tbl"><table><thead><tr><th>Outcome</th><th>Damage</th></tr></thead><tbody><tr><td><span class="great">Great hit</span></td><td>150% to 200%</td></tr><tr><td>Success</td><td>80% to 100%</td></tr><tr><td>Normal</td><td>60% to 80%</td></tr><tr><td><span class="miss">Miss</span></td><td>0</td></tr></tbody></table></div>
+<p>Skills marked <b>never misses</b> turn a miss into a normal hit. The last column above is the average damage you can expect
+from that band, misses included.</p>
+<h3>Miss chance by class at level 60</h3>
+<p>Typical level 60 builds (gear of the level, Magic grade, +6). Row: attacker. Column: defender.</p>
+<div class="tbl num"><table><thead><tr><th>Attacker ↓ / Defender →</th><th>Champion</th><th>Shadowblade</th><th>Archmage</th><th>Hierophant</th></tr></thead><tbody><tr><td>Champion</td><td>15%</td><td>25%</td><td>15%</td><td>15%</td></tr><tr><td>Shadowblade</td><td>6%</td><td>15%</td><td>6%</td><td>4%</td></tr><tr><td>Archmage</td><td>25%</td><td>40%</td><td>25%</td><td>25%</td></tr><tr><td>Hierophant</td><td>25%</td><td>55%</td><td>25%</td><td>25%</td></tr></tbody></table></div>
+<p>Rogues put their points into DEX, so they both hit more often and dodge more often than the other classes.</p>
+
+<h2 id="damage">The damage formula</h2>
+<p>Damage goes through these steps, in this order. Every step rounds down.</p>
+<div class="formula">raw     = Attack × skill power%                  (a normal attack is 100%)
+raw     = raw × 120 ÷ weapon delay              (normal attacks only: weapon speed)
+raw     = raw + raw × attack buff%
+armor   = Defense × (100% + defense buffs% − defense debuffs%) + armor buffs
+armor   = armor − armor × pierce%                (spells pierce 35%; some skills more)
+damage  = raw × 2 ÷ (armor + 240)
+damage  = damage × 80% × class scale%
+damage  = damage − damage × elemental resist%     (fire, ice and lightning skills)
+damage  = damage − damage × damage-taken reduction%   (passive skills, up to 50%)
+damage  = damage × outcome%                      (great / success / normal, see above)
+damage  = damage − damage × shield%              (if the defender has a shield up)
+damage  = at least 1</div>
+<h3>Attack</h3>
+<p>Attack comes from your weapon and your main stat: <b>STR</b> for Warriors, <b>DEX</b> for Rogues, <b>MP</b> for Mages.
+A Priest uses STR or MP, whichever is higher; with MP the Priest becomes a caster. Higher level and the class's weapon
+mastery multiply it further. Spellcasters (Mages, and MP Priests) get <b>×2</b> Attack, and their
+spells ignore 35% of the target's armor.</p>
+<h3>Defense</h3>
+<p>Defense comes from your armor pieces and your level. A full armor set of one material adds 10%
+(see <a href="../items/#sets">Items</a>). Because armor sits in <code>armor + 240</code>, every point
+of armor is worth a little less than the one before, but it never stops helping.</p>
+<h3>Elemental resist</h3>
+<p>Fire, ice and lightning skills are cut by the target's resist for that element:
+<code>resist ÷ (resist + 200)</code>, at most 60%. Resist comes from jewelry
+(necklace: fire, earrings: ice, rings: lightning) and ward skills. 100 resist blocks 33% of that element.</p>
+<h3>Class scale</h3>
+<p>Each class has a damage scale that keeps 1v1 fights fair at every level. It changes smoothly between these levels:</p>
+<div class="tbl num"><table><thead><tr><th>Class</th><th>Lv 1</th><th>Lv 10</th><th>Lv 20</th><th>Lv 30</th><th>Lv 40</th><th>Lv 50</th><th>Lv 60</th><th>Lv 70</th><th>Lv 83</th></tr></thead><tbody><tr><td>Warrior</td><td>89%</td><td>90%</td><td>94%</td><td>82%</td><td>48%</td><td>52%</td><td>50%</td><td>52%</td><td>38%</td></tr><tr><td>Rogue</td><td>139%</td><td>62%</td><td>70%</td><td>68%</td><td>46%</td><td>57%</td><td>69%</td><td>62%</td><td>42%</td></tr><tr><td>Mage</td><td>94%</td><td>92%</td><td>84%</td><td>80%</td><td>64%</td><td>121%</td><td>126%</td><td>130%</td><td>135%</td></tr><tr><td>Priest</td><td>127%</td><td>284%</td><td>132%</td><td>293%</td><td>296%</td><td>271%</td><td>220%</td><td>256%</td><td>295%</td></tr></tbody></table></div>
+<p>A Priest's high scale makes up for low Attack: Priests trade raw damage for healing and blessings.</p>
+
+<h2 id="speed">Weapon speed</h2>
+<p>Each weapon type has a delay. Normal attacks are scaled to a delay of 120: a faster weapon
+hits harder per swing, a slow one softer. Skills do not care about weapon speed.</p>
+<div class="tbl num"><table><thead><tr><th>Class</th><th>Weapon</th><th>Delay</th><th>Normal attack</th></tr></thead><tbody><tr><td>Warrior</td><td>Sword</td><td>114</td><td>105%</td></tr><tr><td>Rogue</td><td>Bow</td><td>150</td><td>80%</td></tr><tr><td>Mage</td><td>Staff</td><td>200</td><td>60%</td></tr><tr><td>Priest</td><td>Mace</td><td>119</td><td>100%</td></tr></tbody></table></div>
+
+<h2 id="skills">How the hero picks a skill</h2>
+<p>Your hero fights on their own with every active skill they have unlocked. Each turn they take the first skill in this order
+that is off cooldown, affordable (MP) and useful right now:</p>
+<ol>
+<li>Shields (if none is up)</li><li>Defense buffs</li><li>Armor buffs</li><li>Max HP buffs (once a fight)</li>
+<li>Attack buffs</li><li>Debuffs on the foe (if the foe has none)</li><li>Heals (below 60% HP)</li>
+<li>Heals over time (below 80% HP, none running)</li><li>Burns and poisons (if the foe has none)</li>
+<li>Damage skills, hardest hitting first (power × hits)</li>
+</ol>
+<p>A skill with a cooldown of N can be used again after N of your own turns. Passive skills are always on and need no turn.</p>
+
+<h2 id="effects">Buffs, burns, stuns and heals</h2>
+<ul>
+<li><b>Buffs and debuffs</b> last the number of turns the skill says. Using the same kind again only refreshes it.</li>
+<li><b>Burns and poisons</b> deal their damage at the start of the target's turn. They go through armor like a normal hit but
+cannot be dodged.</li>
+<li><b>Stun</b> chances are rolled on each hit that deals damage. A stunned fighter loses one turn and is then immune for
+2 turns.</li>
+<li><b>Healing fatigue.</b> From round 7, every heal (skills, potions, heals over time, recovery gear)
+is 8% weaker each round, down to 10% at most. In round 7
+heals do 92%, in round 11 they do 60%. This stops endless fights.</li>
+</ul>
+
+<h2 id="end">How a fight ends</h2>
+<p>A fight ends when one fighter reaches 0 HP. If both are still standing after 30 rounds, the one with the higher
+<b>share</b> of their max HP left wins. On an exact tie the defender wins.</p>
+
+<h2 id="example">A fight, turn by turn</h2>
+<p>A real fight from the engine: a level 40 Vanguard against a level 40 Elementalist, both with level-40 gear at Magic +6 and
+the default skill build. Seed 4242.</p>
+<div class="tbl num"><table><thead><tr><th></th><th>Max HP</th><th>Max MP</th><th>Attack</th><th>Defense</th><th>Hit rate</th><th>Evasion</th><th>Speed</th><th>Weapon delay</th></tr></thead><tbody><tr><td>Vanguard</td><td>1,497</td><td>1,497</td><td>443</td><td>287</td><td>860,000</td><td>622,000</td><td>125</td><td>114</td></tr><tr><td>Elementalist</td><td>830</td><td>1,088</td><td>578</td><td>211</td><td>580,000</td><td>580,000</td><td>135</td><td>200</td></tr></tbody></table></div>
+<div class="tbl"><table><thead><tr><th>Round</th><th>What happens</th><th>Vanguard HP</th><th>Elementalist HP</th></tr></thead><tbody><tr><td>1</td><td>Mage uses <b>Inferno</b></td><td><span class="hp" style="width:60px"></span>1,497</td><td><span class="hp" style="width:60px"></span>830</td></tr><tr><td>1</td><td>Warrior takes 65 burn damage</td><td><span class="hp" style="width:57px"></span>1,432</td><td><span class="hp" style="width:60px"></span>830</td></tr><tr><td>1</td><td>Warrior uses <b>Whirlwind</b>: <b>57</b></td><td><span class="hp" style="width:58px"></span>1,452</td><td><span class="hp" style="width:56px"></span>773</td></tr><tr><td>1</td><td>Warrior uses <b>Whirlwind</b>: <b>78</b></td><td><span class="hp" style="width:58px"></span>1,452</td><td><span class="hp" style="width:50px"></span>695</td></tr><tr><td>2</td><td>Mage uses <b>Flame Burst</b>: <b class="great">502</b> <span class="great">great hit</span></td><td><span class="hp" style="width:38px"></span>950</td><td><span class="hp" style="width:52px"></span>715</td></tr><tr><td>2</td><td>Warrior takes 65 burn damage</td><td><span class="hp" style="width:35px"></span>885</td><td><span class="hp" style="width:52px"></span>715</td></tr><tr><td>2</td><td>Warrior uses <b>Whirlwind</b>: <b>54</b></td><td><span class="hp" style="width:36px"></span>905</td><td><span class="hp" style="width:48px"></span>661</td></tr><tr><td>2</td><td>Warrior uses <b>Whirlwind</b>: <b>65</b></td><td><span class="hp" style="width:36px"></span>905</td><td><span class="hp" style="width:43px"></span>596</td></tr><tr><td>3</td><td>Mage uses <b>Flame Burst</b>: <b class="great">380</b> <span class="great">great hit</span></td><td><span class="hp" style="width:21px"></span>525</td><td><span class="hp" style="width:45px"></span>616</td></tr><tr><td>3</td><td>Warrior takes 65 burn damage</td><td><span class="hp hpb" style="width:18px"></span>460</td><td><span class="hp" style="width:45px"></span>616</td></tr><tr><td>3</td><td>Warrior drinks an HP potion (+449)</td><td><span class="hp" style="width:37px"></span>929</td><td><span class="hp" style="width:45px"></span>616</td></tr><tr><td>3</td><td>Warrior uses <b>Whirlwind</b>: <b>46</b></td><td><span class="hp" style="width:37px"></span>929</td><td><span class="hp" style="width:41px"></span>570</td></tr><tr><td>3</td><td><span class="miss">Warrior (Whirlwind) misses</span></td><td><span class="hp" style="width:37px"></span>929</td><td><span class="hp" style="width:41px"></span>570</td></tr><tr><td>4</td><td>Mage uses <b>Inferno</b></td><td><span class="hp" style="width:37px"></span>929</td><td><span class="hp" style="width:43px"></span>590</td></tr><tr><td>4</td><td>Warrior takes 44 burn damage</td><td><span class="hp" style="width:35px"></span>885</td><td><span class="hp" style="width:43px"></span>590</td></tr><tr><td>4</td><td>Warrior uses <b>Whirlwind</b>: <b>35</b></td><td><span class="hp" style="width:36px"></span>905</td><td><span class="hp" style="width:40px"></span>555</td></tr><tr><td>4</td><td>Warrior uses <b>Whirlwind</b>: <b>38</b></td><td><span class="hp" style="width:36px"></span>905</td><td><span class="hp" style="width:37px"></span>517</td></tr><tr><td>5</td><td><span class="miss">Mage (Flame Burst) misses</span></td><td><span class="hp" style="width:36px"></span>905</td><td><span class="hp" style="width:39px"></span>537</td></tr><tr><td>5</td><td>Warrior takes 44 burn damage</td><td><span class="hp" style="width:35px"></span>861</td><td><span class="hp" style="width:39px"></span>537</td></tr><tr><td>5</td><td>Warrior uses <b>Whirlwind</b>: <b>86</b></td><td><span class="hp" style="width:35px"></span>881</td><td><span class="hp" style="width:33px"></span>451</td></tr><tr><td>5</td><td>Warrior uses <b>Whirlwind</b>: <b>70</b></td><td><span class="hp" style="width:35px"></span>881</td><td><span class="hp" style="width:28px"></span>381</td></tr><tr><td>6</td><td><span class="miss">Mage (Flame Burst) misses</span></td><td><span class="hp" style="width:35px"></span>881</td><td><span class="hp" style="width:29px"></span>401</td></tr><tr><td>6</td><td>Warrior takes 44 burn damage</td><td><span class="hp" style="width:34px"></span>837</td><td><span class="hp" style="width:29px"></span>401</td></tr><tr><td>6</td><td>Warrior uses <b>Whirlwind</b>: <b>45</b></td><td><span class="hp" style="width:34px"></span>857</td><td><span class="hp" style="width:26px"></span>356</td></tr><tr><td>6</td><td>Warrior uses <b>Whirlwind</b>: <b>51</b></td><td><span class="hp" style="width:34px"></span>857</td><td><span class="hp" style="width:22px"></span>305</td></tr><tr><td>7</td><td>Mage drinks an HP potion (+229)</td><td><span class="hp" style="width:34px"></span>857</td><td><span class="hp" style="width:40px"></span>552</td></tr><tr><td>7</td><td>Mage uses <b>Inferno</b></td><td><span class="hp" style="width:34px"></span>857</td><td><span class="hp" style="width:40px"></span>552</td></tr><tr><td>7</td><td>Warrior takes 65 burn damage</td><td><span class="hp" style="width:32px"></span>792</td><td><span class="hp" style="width:40px"></span>552</td></tr><tr><td>7</td><td>Warrior uses <b>Whirlwind</b>: <b>37</b></td><td><span class="hp" style="width:32px"></span>810</td><td><span class="hp" style="width:37px"></span>515</td></tr><tr><td>7</td><td>Warrior uses <b>Whirlwind</b>: <b>37</b></td><td><span class="hp" style="width:32px"></span>810</td><td><span class="hp" style="width:35px"></span>478</td></tr><tr><td>8</td><td>Mage uses <b>Flame Burst</b>: <b>171</b></td><td><span class="hp" style="width:26px"></span>639</td><td><span class="hp" style="width:36px"></span>494</td></tr><tr><td>8</td><td>Warrior takes 65 burn damage</td><td><span class="hp" style="width:23px"></span>574</td><td><span class="hp" style="width:36px"></span>494</td></tr><tr><td>8</td><td>Warrior drinks an HP potion (+377)</td><td><span class="hp" style="width:39px"></span>967</td><td><span class="hp" style="width:36px"></span>494</td></tr><tr><td>8</td><td>Warrior uses <b>Whirlwind</b>: <b>49</b></td><td><span class="hp" style="width:39px"></span>967</td><td><span class="hp" style="width:32px"></span>445</td></tr><tr><td>8</td><td>Warrior uses <b>Whirlwind</b>: <b>47</b></td><td><span class="hp" style="width:39px"></span>967</td><td><span class="hp" style="width:29px"></span>398</td></tr><tr><td>9</td><td>Mage uses <b>Flame Burst</b>: <b class="great">381</b> <span class="great">great hit</span></td><td><span class="hp" style="width:23px"></span>586</td><td><span class="hp" style="width:30px"></span>413</td></tr><tr><td>9</td><td>Warrior takes 65 burn damage</td><td><span class="hp hpb" style="width:21px"></span>521</td><td><span class="hp" style="width:30px"></span>413</td></tr><tr><td>9</td><td><span class="miss">Warrior (Whirlwind) misses</span></td><td><span class="hp" style="width:21px"></span>536</td><td><span class="hp" style="width:30px"></span>413</td></tr><tr><td>9</td><td>Warrior uses <b>Whirlwind</b>: <b class="great">174</b> <span class="great">great hit</span></td><td><span class="hp" style="width:21px"></span>536</td><td><span class="hp hpb" style="width:17px"></span>239</td></tr><tr><td>10</td><td>Mage drinks an HP potion (+169)</td><td><span class="hp" style="width:21px"></span>536</td><td><span class="hp" style="width:30px"></span>421</td></tr><tr><td>10</td><td>Mage uses <b>Inferno</b></td><td><span class="hp" style="width:21px"></span>536</td><td><span class="hp" style="width:30px"></span>421</td></tr><tr><td>10</td><td>Warrior takes 44 burn damage</td><td><span class="hp hpb" style="width:20px"></span>492</td><td><span class="hp" style="width:30px"></span>421</td></tr><tr><td>10</td><td><span class="miss">Warrior (Whirlwind) misses</span></td><td><span class="hp hpb" style="width:20px"></span>505</td><td><span class="hp" style="width:30px"></span>421</td></tr><tr><td>10</td><td><span class="miss">Warrior (Whirlwind) misses</span></td><td><span class="hp hpb" style="width:20px"></span>505</td><td><span class="hp" style="width:30px"></span>421</td></tr><tr><td>11</td><td>Mage uses <b>Flame Burst</b>: <b>180</b></td><td><span class="hp hpb" style="width:13px"></span>325</td><td><span class="hp" style="width:31px"></span>433</td></tr><tr><td>11</td><td>Warrior takes 44 burn damage</td><td><span class="hp hpb" style="width:11px"></span>281</td><td><span class="hp" style="width:31px"></span>433</td></tr><tr><td>11</td><td>Warrior drinks an HP potion (+269)</td><td><span class="hp" style="width:23px"></span>562</td><td><span class="hp" style="width:31px"></span>433</td></tr><tr><td>11</td><td>Warrior uses <b>Whirlwind</b>: <b>39</b></td><td><span class="hp" style="width:23px"></span>562</td><td><span class="hp" style="width:28px"></span>394</td></tr><tr><td>11</td><td><span class="miss">Warrior (Whirlwind) misses</span></td><td><span class="hp" style="width:23px"></span>562</td><td><span class="hp" style="width:28px"></span>394</td></tr><tr><td>12</td><td>Mage uses <b>Flame Burst</b>: <b>171</b></td><td><span class="hp hpb" style="width:16px"></span>391</td><td><span class="hp" style="width:29px"></span>404</td></tr><tr><td>12</td><td>Warrior takes 44 burn damage</td><td><span class="hp hpb" style="width:14px"></span>347</td><td><span class="hp" style="width:29px"></span>404</td></tr><tr><td>12</td><td>Warrior uses <b>Whirlwind</b>: <b>45</b></td><td><span class="hp hpb" style="width:14px"></span>357</td><td><span class="hp" style="width:26px"></span>359</td></tr><tr><td>12</td><td>Warrior uses <b>Whirlwind</b>: <b>48</b></td><td><span class="hp hpb" style="width:14px"></span>357</td><td><span class="hp" style="width:22px"></span>311</td></tr><tr><td>13</td><td>Mage drinks an HP potion (+109)</td><td><span class="hp hpb" style="width:14px"></span>357</td><td><span class="hp" style="width:31px"></span>428</td></tr><tr><td>13</td><td>Mage uses <b>Inferno</b></td><td><span class="hp hpb" style="width:14px"></span>357</td><td><span class="hp" style="width:31px"></span>428</td></tr><tr><td>13</td><td>Warrior takes 65 burn damage</td><td><span class="hp hpb" style="width:12px"></span>292</td><td><span class="hp" style="width:31px"></span>428</td></tr><tr><td>13</td><td>Warrior uses <b>Whirlwind</b>: <b>61</b></td><td><span class="hp hpb" style="width:12px"></span>300</td><td><span class="hp" style="width:27px"></span>367</td></tr><tr><td>13</td><td>Warrior uses <b>Whirlwind</b>: <b>64</b></td><td><span class="hp hpb" style="width:12px"></span>300</td><td><span class="hp" style="width:22px"></span>303</td></tr><tr><td>14</td><td>Mage uses <b>Flame Burst</b>: <b>173</b></td><td><span class="hp hpb" style="width:5px"></span>127</td><td><span class="hp" style="width:22px"></span>310</td></tr><tr><td>14</td><td>Warrior takes 65 burn damage</td><td><span class="hp hpb" style="width:2px"></span>62</td><td><span class="hp" style="width:22px"></span>310</td></tr><tr><td>14</td><td>Warrior uses <b>Whirlwind</b>: <b class="great">113</b> <span class="great">great hit</span></td><td><span class="hp hpb" style="width:3px"></span>69</td><td><span class="hp hpb" style="width:14px"></span>197</td></tr><tr><td>14</td><td><span class="miss">Warrior (Whirlwind) misses</span></td><td><span class="hp hpb" style="width:3px"></span>69</td><td><span class="hp hpb" style="width:14px"></span>197</td></tr><tr><td>15</td><td>Mage uses <b>Flame Burst</b>: <b>218</b></td><td><span class="hp hpb" style="width:2px"></span>0</td><td><span class="hp hpb" style="width:15px"></span>202</td></tr></tbody></table></div>
+<p>Small HP gains between hits are the belt's HP recovery at the start of each turn. Whirlwind hits twice, so it shows up as two lines.</p>
+<p><b>Elementalist (Mage)</b> wins in round 15.</p>
+
+<h2 id="farming">Farming fights</h2>
+<p>On the farm the hero fights thousands of monsters, so the game uses the averages instead of rolling every swing:</p>
+<div class="formula">your hit   = Attack × 2 ÷ (monster defense + 240) × average outcome% × farm class%
+turns      = monster HP ÷ your hit                    (1 second a turn, 2 seconds to the next monster)
+damage in  = monster attack × 2 ÷ (your defense + 240) × monster's average outcome%, every turn</div>
+<ul>
+<li>Farm class bonus: Warrior 100%, Rogue 100%, Mage 110%, Priest 140%, so every class levels at about the same pace.</li>
+<li>After each kill you regain 8% of max HP. Below 40% HP you drink an HP potion
+(+30%), and with auto-buy on, the hero buys a new pack when they run out.</li>
+<li>A monster that would take more than 90 turns is too strong: the hero falls. Falling costs
+5% of the EXP gathered in the current level and stops the farm until you send the hero back.</li>
+</ul></main>
+<footer class="site"><div class="wrap">Numbers on these pages are generated from the game's rules code and match the current version.
+· <a href="../../">Home</a> · <a href="../../privacy/">Privacy</a> · <a href="../../terms/">Terms</a></div></footer>
+</body></html>
