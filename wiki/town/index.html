@@ -1,0 +1,87 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Town &amp; social · Plus Ten Legends Wiki</title>
+<meta name="description" content="The screen layout, the gear merchant, the player market, chat, friends, blocking and reporting, your account and game updates.">
+<link rel="alternate" hreflang="tr" href="../../tr/wiki/town/">
+<style>
+:root{--bg:#f7f4ee;--panel:#fffdf8;--fg:#1f1b16;--muted:#6d6457;--line:#e3dccf;--accent:#9a5b13;--accent-soft:#f3e6d2;
+--good:#2f7a3d;--bad:#a33b2b;--great:#9a5b13;--code:#f0ebe1}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14120e;--panel:#1c1914;--fg:#ece6da;--muted:#a69d8d;
+--line:#353026;--accent:#e2a456;--accent-soft:#33281a;--good:#7cc58a;--bad:#e5806f;--great:#e2a456;--code:#26221b}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent)}a:hover{text-decoration-thickness:2px}
+header.top{border-bottom:1px solid var(--line);background:var(--panel)}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;padding:14px 0 6px;font-weight:700;font-size:18px;color:var(--fg);text-decoration:none}
+.brand small{font-weight:500;color:var(--muted);font-size:14px}
+.lang{font-size:14px;padding:4px 10px;border:1px solid var(--line);border-radius:999px;text-decoration:none;white-space:nowrap;margin-top:8px}
+nav.wiki{display:flex;gap:4px;overflow-x:auto;padding:6px 0 10px;scrollbar-width:thin}
+nav.wiki a{white-space:nowrap;padding:6px 12px;border-radius:999px;text-decoration:none;color:var(--fg);font-size:14px;border:1px solid transparent}
+nav.wiki a:hover{border-color:var(--line)}nav.wiki a[aria-current]{background:var(--accent-soft);color:var(--accent);font-weight:600}
+main{padding:28px 0 64px}
+h1{font-size:32px;line-height:1.15;margin:0 0 8px;letter-spacing:-.01em}
+.lede{font-size:18px;color:var(--muted);margin:0 0 24px;max-width:62ch}
+h2{font-size:22px;margin:44px 0 10px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:17px;margin:28px 0 8px}
+p,li{max-width:72ch}
+.tbl{overflow-x:auto;margin:12px 0 18px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:8px 10px;text-align:left;vertical-align:middle;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:600;background:var(--code)}
+td{font-variant-numeric:tabular-nums}
+.num td:not(:first-child),.num th:not(:first-child){text-align:right}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin:16px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--fg);display:block}
+a.card:hover{border-color:var(--accent)}
+.card b{display:block;font-size:16px;margin-bottom:4px}.card span{color:var(--muted);font-size:14px}
+.formula{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font:14px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:auto;white-space:pre}
+code{background:var(--code);padding:1px 5px;border-radius:5px;font-size:.92em}
+img.px{image-rendering:pixelated;vertical-align:middle}
+.ic{display:inline-flex;align-items:center;gap:8px}
+.tag{white-space:nowrap;display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted);margin-left:4px}
+.g1{color:#3d7bd8}.g2{color:#c9a227}.g3{color:#2fa37a}.g4{color:#c0563a}
+@media (prefers-color-scheme:dark){.g1{color:#7fb0ff}.g2{color:#f0cf5a}.g3{color:#6fd6ac}.g4{color:#ff9a7a}}
+.hp{display:inline-block;height:6px;border-radius:3px;background:var(--good);vertical-align:middle;margin-right:6px}
+.hpb{background:var(--bad)}
+.great{color:var(--great);font-weight:700}.miss{color:var(--muted);font-style:italic}
+.toc{columns:2;column-gap:24px;padding-left:18px}@media(max-width:600px){.toc{columns:1}h1{font-size:26px}}
+.class-head{display:flex;gap:16px;align-items:center;margin-top:24px}
+.class-head img{border-radius:10px;background:var(--code);border:1px solid var(--line)}
+footer.site{border-top:1px solid var(--line);color:var(--muted);font-size:13px;padding:20px 0 40px}
+</style></head><body>
+<header class="top"><div class="wrap"><div class="bar"><a class="brand" href="../../wiki/"><img src="../../wiki/img/sword_t6.png" alt="" width="28" height="28" class="px" loading="lazy">Plus Ten Legends <small>Wiki</small></a>
+<a class="lang" href="../../tr/wiki/town/" hreflang="tr" lang="tr">Türkçe</a></div>
+<nav class="wiki" aria-label="Wiki"><a href="../../wiki/">Overview</a><a href="../../wiki/combat/">Combat</a><a href="../../wiki/classes/">Classes</a><a href="../../wiki/skills/">Skills</a><a href="../../wiki/genie/">Genie</a><a href="../../wiki/items/">Items</a><a href="../../wiki/upgrading/">Upgrading</a><a href="../../wiki/world/">World</a><a href="../../wiki/arena/">Arena</a><a href="../../wiki/town/" aria-current="page">Town & social</a></nav></div></header>
+<main class="wrap"><h1>Town &amp; social</h1><p class="lede">The screen layout, the gear merchant, the player market, chat, friends, blocking and reporting, your account and game updates.</p><p>Everything around the fighting: the menus, the shops, trading with other players, talking to them and keeping your hero safe.</p><ul class="toc"><li><a href="#screen">The screen</a></li><li><a href="#merchant">Gear Merchant</a></li><li><a href="#market">Player Market</a></li><li><a href="#chat">Chat</a></li><li><a href="#friends">Friends, privacy and safety</a></li><li><a href="#account">Your account</a></li><li><a href="#updates">Game updates</a></li></ul><h2 id="screen">The screen</h2><ul>
+<li>The battle is always on the top half of the screen, so you never lose sight of your hero. Menus (Hero, Farm, Bag, Anvil, Shop, Arena) open in the bottom half.</li>
+<li>Tap the same tab again, or the down arrow, to close a menu. Long menus scroll.</li>
+<li>Gear you are wearing has a green <b>E</b> in the corner in the Bag and Anvil lists.</li>
+<li>The top bar shows your coins and gems, your mail and, when you are online, the chat bubble (the red number is unread messages plus friend requests).</li>
+</ul><h2 id="merchant">Gear Merchant</h2><p>A section of the shop. The merchant sells only plain <b>Normal +0</b> weapons, shields and armor for your class, from tier 0 up to the tier of your level. No jewelry, belts, relics, Old or Legendary items. The price is 12× what an NPC pays for the same item, so buying to resell never pays. Bought items are not added to the Codex.</p><div class="tbl num"><table><thead><tr><th>Tier</th><th>From level</th><th>Price per piece</th></tr></thead><tbody><tr><td>Iron</td><td>Lv 1</td><td>240</td></tr><tr><td>Steel</td><td>Lv 10</td><td>1,080</td></tr><tr><td>Silver</td><td>Lv 22</td><td>2,880</td></tr><tr><td>Mithril</td><td>Lv 34</td><td>5,640</td></tr><tr><td>Shadow</td><td>Lv 46</td><td>9,360</td></tr><tr><td>Dragon</td><td>Lv 58</td><td>14,040</td></tr><tr><td>Abyssal</td><td>Lv 70</td><td>19,680</td></tr></tbody></table></div><h2 id="market">Player Market</h2><p>Players sell to each other, at the price they choose, with no price caps. Open it with the <b>Player Market</b> button in the shop, or the Market button on an item in your bag. It has three tabs: <b>Buy</b>, <b>Sell</b> and <b>My listings</b>.</p><div class="tbl"><table><thead><tr><th>Rule</th><th>Value</th></tr></thead><tbody><tr><td>What can be sold</td><td>Unequipped items (their + level, grade and bonuses go with them); Upgrade, Blessed and Reverse Scrolls, Luck Stones, Jewels and Monster Stones in lots of 1 to 10,000; coins for gems, in lots of at least 10,000</td></tr><tr><td>Not for sale</td><td>Worn gear (take it off first), the Starter Pack weapon and potions</td></tr><tr><td>Price</td><td>Coins or gems, the seller picks. Gems bought in the store can be spent here.</td></tr><tr><td>Fee</td><td>5% of a coin sale, 10% of a gem sale, taken from the seller</td></tr><tr><td>Who can sell</td><td>From level 10; anyone can buy</td></tr><tr><td>Listings</td><td>Up to 10 at once, each for 3 days. Unsold items come back by themselves.</td></tr><tr><td>Private listing</td><td>Type a player's name and only that player can see and buy it, like a direct trade.</td></tr><tr><td>Getting paid</td><td>The money reaches you by itself within about a minute, with a notice.</td></tr></tbody></table></div><h3>Search, filters and sorting</h3><ul>
+<li><b>Search</b> by name ("sword", "necklace", a weapon's own name). Case and Turkish letters do not matter, several words must all match, and slot names work too. Type <b>+7</b> or <b>R+2</b> to find exactly that level ("sword +7").</li>
+<li><b>Type:</b> all, items, scrolls, stones, jewels or coins.</li>
+<li><b>Filters:</b> currency, slot, grade, class (any, mine, or <i>usable by me</i>: my class and my level), a + range from +0 to R+30, and a price range (per piece for lots). The button shows how many filters are on; Clear resets them.</li>
+<li><b>Sort:</b> cheapest, most expensive, newest, highest +, or ending soon.</li>
+<li>40 listings a page, with <i>More</i> at the bottom.</li>
+</ul><h2 id="chat">Chat</h2><p>Tap the chat bubble in the top bar. Chat has four tabs:</p><div class="tbl"><table><thead><tr><th>Tab</th><th>What it is</th></tr></thead><tbody><tr><td>World</td><td>Everyone's channel, from level 10, one message every 10 seconds. Every anvil success at +7 or higher, and every item that burns at +7 or higher, is announced here; tap an announcement to see that hero.</td></tr><tr><td>Guild</td><td>Your guild's own chat, from level 5. Without a guild you get a button to find one.</td></tr><tr><td>Friends</td><td>Your friends (online or last seen), private messages from level 5, friend requests (accept or decline) and messages from players who are not your friends.</td></tr><tr><td>Privacy</td><td>Who can message you, hiding world or guild chat, turning off friend requests, and your block list.</td></tr></tbody></table></div><ul>
+<li>Messages are one line of up to 200 characters, at most 15 a minute.</li>
+<li>Swear words (English and Turkish, including tricks like spaces or l33t), links, emails and phone numbers are replaced with <code>***</code>.</li>
+<li>Guild and private messages are kept for 14 days, world chat for 3 days.</li>
+<li>Tap a message to see the hero, send a message, add or remove a friend, report the message or block the player. Hero cards in the leaderboard, arena and guild have the same buttons.</li>
+</ul><h2 id="friends">Friends, privacy and safety</h2><ul>
+<li>Up to 50 friends and 30 open friend requests. Add a friend by name.</li>
+<li>Privacy: "only my friends can message me", hide world chat, hide guild chat, turn off friend requests.</li>
+<li><b>Blocking</b> (up to 200 players): a blocked player cannot message you or send you requests, their guild messages are hidden from you and any friendship ends. They are not told that you blocked them.</li>
+<li><b>Reporting:</b> if 3 different players report someone within 24 hours, that player is muted for 24 hours, then 72 hours, then 7 days. Reports are also reviewed by hand.</li>
+</ul><h2 id="account">Your account</h2><p>A new hero starts on a guest account on your phone. Save it from the <b>Account</b> button on the Hero screen so you can get it back on a new phone:</p>
+<ul>
+<li><b>Email and password</b> (8+ characters). We send a 6-digit code to confirm the email; the same kind of code resets a forgotten password.</li>
+<li><b>Google</b> on Android. You can link both to the same hero.</li>
+</ul>
+<p>Once saved, the Account window shows your email, the sign-ins linked to it, a button to also link Google, <i>Log in to another account</i> and <i>Log out</i>. Your hero stays on the account; log in again to get it back.
+You can delete your account and hero from the same window, or ask us to: see <a href="../../delete-account/">Delete your account</a>.</p><h2 id="updates">Game updates</h2><p>Online features are checked by the server, so every player must run a version it understands. When a required update is out, the game shows an <b>Update required</b> window and cannot be played until you update. On Android, Google Play's own update screen opens first (it downloads, installs and restarts the game); the window also has an <i>Update</i> button to the store and <i>Try again</i>. Most updates are not required: you only see this when an old version would break.</p></main>
+<footer class="site"><div class="wrap">Numbers on these pages are generated from the game's rules code and match the current version. · <a href="../../">Home</a> · <a href="../../privacy/">Privacy</a> · <a href="../../terms/">Terms</a></div></footer>
+</body></html>
