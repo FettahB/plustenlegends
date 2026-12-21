@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090811">
+<title>Plus Ten Legends – Android için indir</title>
+<meta name="description" content="Plus Ten Legends’ı Android telefonuna veya tabletine Google Play’den ücretsiz indir.">
+<meta property="og:image" content="https://fettahb.github.io/plustenlegends/indir/anvil.png">
+<link rel="icon" href="../assets/icon.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#fff6e5;background:radial-gradient(ellipse at 50% 38%,#251835,#090811 68%);font:16px/1.45 system-ui,sans-serif;text-align:center}
+main{margin:auto;width:min(100%,460px);min-height:100vh;min-height:100svh;padding-bottom:max(22px,env(safe-area-inset-bottom));background:#090811}
+img{display:block;width:100%;height:clamp(265px,59vh,640px);height:clamp(265px,59svh,640px);object-fit:contain;image-rendering:pixelated;mask-image:linear-gradient(transparent,#000 7%,#000 91%,transparent)}
+section{width:88%;max-width:360px;margin:auto}
+p{margin:0 0 14px;font-size:14px;color:#d2c5bc}
+a,button{color:inherit;text-underline-offset:4px}
+a{display:inline-block;padding:12px 0}
+.play{display:flex;align-items:center;justify-content:center;gap:11px;color:#241204;background:linear-gradient(#ffdd91,#efaa48);border:2px solid #ffdb94;box-shadow:0 4px #814316;border-radius:8px;font-weight:750;text-decoration:none;min-height:54px;margin-bottom:7px}
+.play:active{transform:translateY(2px)}
+details{border-top:1px solid #342b40;margin:6px auto 10px;color:#c8bdd8;font-size:14px}
+summary,button{cursor:pointer;padding:13px 0}
+button{font:inherit;color:#ffda90;border:1px solid #726148;background:transparent;padding:10px 16px;border-radius:6px}
+input{display:block;font-size:16px;width:100%;margin:8px 0 12px;padding:9px;background:#fff;color:#181424;border:0;border-radius:4px}
+footer{font-size:13px;color:#aca2bb}
+</style>
+</head>
+<body>
+<main>
+<img src="anvil.png" alt="Plus Ten Legends" width="360" height="640">
+<section aria-label="Oyunu indir">
+<p>Android için ücretsiz · Uygulama içi satın alma içerir</p>
+<a id="install" class="play" href="https://play.google.com/store/apps/details?id=com.plustenlegends.game">
+<svg width="19" height="21" viewBox="0 0 20 22" fill="currentColor" aria-hidden="true"><path d="M2 1l10 10L2 21a2 2 0 0 1-1-2V3q0-1 .95-2M4 1l11 6-2.4 2.6zm0 20 8.6-8.6L15 15zm9.6-10 2.6-3 3 1.8q1.5 1.2 0 2.4l-3 1.8z"/></svg>
+Google Play’den indir</a>
+<a id="web" href="https://play.google.com/store/apps/details?id=com.plustenlegends.game&amp;hl=tr&amp;gl=TR">Tarayıcıda aç</a>
+<details><summary>Mağaza açılmadı mı?</summary>
+<p>Play Store’da <strong>Plus Ten Legends</strong> diye ara veya aşağıdaki adresi kopyalayıp Chrome’a yapıştır.</p>
+<input id="url" aria-label="Google Play adresi" readonly value="https://play.google.com/store/apps/details?id=com.plustenlegends.game">
+<button type="button" id="copy">Adresi kopyala</button>
+<p role="status" id="result"></p>
+</details>
+<footer><a href="../tr/">Oyunu incele</a> · <a href="../tr/gizlilik/">Gizlilik</a></footer>
+</section>
+</main>
+<script>
+const address=document.querySelector('#url');
+const install=document.querySelector('#install');
+if (/Android/i.test(navigator.userAgent)) {
+  install.href='intent://play.google.com/store/apps/details?id=com.plustenlegends.game#Intent;scheme=https;package=com.android.vending;S.browser_fallback_url='+encodeURIComponent(address.value)+';end';
+  install.addEventListener('click',()=>{document.querySelector('details').open=true});
+}
+address.onclick=()=>address.select();
+document.querySelector('#copy').onclick=async()=>{
+  const status=document.querySelector('#result');
+  try {await navigator.clipboard.writeText(address.value);status.textContent='Adres kopyalandı.'}
+  catch {address.focus();address.select();status.textContent='Seçili adrese basılı tutup Kopyala’yı seç.'}
+};
+</script>
+</body>
+</html>
