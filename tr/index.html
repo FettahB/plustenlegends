@@ -17,6 +17,14 @@
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="preload" href="../assets/valley.webp" as="image">
 <script defer src="../assets/gallery.js"></script>
+<script>
+// Keep Instagram visitors on the site until they can choose a store or browser link.
+if (/Instagram/i.test(navigator.userAgent) || new URLSearchParams(location.search).get('utm_source') === 'ig') {
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelector('a.play').href = '../indir/';
+  });
+}
+</script>
 </head>
 <body class="home">
 <header class="mast"><div class="shell"><a class="brandlink" href="./"><img src="../assets/icon.png" width="36" height="36" alt="">Plus Ten Legends</a>
