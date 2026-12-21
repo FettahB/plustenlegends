@@ -18,6 +18,10 @@ main.wrap{padding-block:36px 60px}
 main.wrap .card{border-radius:6px}
 main.wrap .card:hover{border-color:#bb9056}
 main.wrap .formula,main.wrap .tbl{max-width:100%;overflow-x:auto}
+main.wrap .tbl{overflow-wrap:normal;word-break:normal}
+main.wrap .tbl th,main.wrap .tbl td{hyphens:manual}
+main.wrap .tbl td:first-child{font-variant-numeric:tabular-nums}
+main.wrap .tbl .tag{white-space:normal}
 footer.site{background:#090d16}
 body.doc main{max-width:850px;padding:0 22px 48px}
 .doc nav{margin-bottom:35px;align-items:center;padding:18px 0;gap:12px 20px}
