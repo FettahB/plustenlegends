@@ -1,0 +1,39 @@
+.home .hero{background:#080d1c;overflow:hidden}
+.hero:before{display:none}
+.hero .shell{min-height:clamp(420px,32vw,620px);padding-block:42px}
+.hero .intro{width:min(38%,410px)}
+.encounter{position:absolute;right:0;top:50%;transform:translateY(-50%);width:62%;aspect-ratio:2.22;background:linear-gradient(90deg,#080d1c,transparent 16%),linear-gradient(#080d1c,transparent 14%,transparent 78%,#080d1c),url(mob-elder_dragon.png) center 23%/100% auto no-repeat;z-index:-1}
+.caption{position:absolute;right:6%;bottom:5%;font-size:14px;color:#ffe1ad;text-shadow:0 1px 4px #000}
+.sub{color:#acb8cd;font-size:15px;margin:9px 0 0}
+#screens .strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 15px;overflow:visible;padding:0}
+.strip a{display:block;position:relative;color:white;font-weight:600}
+.strip img{margin:0}
+.strip a span{position:absolute;inset:auto 0 0;padding:30px 12px 10px;background:linear-gradient(transparent,#070b18 94%);border-radius:0 0 6px 6px}
+.viewer img{width:min(94vw,calc((95dvh - 55px)*1.4044),1200px);aspect-ratio:1014/722;object-fit:contain}
+.heading{gap:8px;flex-wrap:wrap}
+.closet:not([hidden]){display:grid;grid-template-columns:1fr 1fr;align-items:center;background:#0a0d1f;border:1px solid #363849;border-radius:14px;overflow:hidden;margin:20px 0 0}
+.stage{text-align:center;min-width:0}
+.model,.racks button{background-image:url(sancak-105.png);background-size:400% 400%;aspect-ratio:1;image-rendering:pixelated}
+.model{width:min(100%,420px);margin:auto;touch-action:pan-y pinch-zoom}
+.pick{display:flex;align-items:center;justify-content:space-between;margin:0 auto 18px;width:min(91%,370px);gap:5px}
+.pick button{border:1px solid #41465b;border-radius:50%;width:46px;height:46px;padding:0;background:#161d2d}
+.pick strong,.pick span{display:block}
+.pick strong{font-size:clamp(18px,2vw,26px);color:#ffcb79}
+.pick span{color:#8ae9dc;font-size:16px}
+.racks{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:24px}
+.racks button{padding:0;box-shadow:inset 0 0 0 1px #333b4e;border-radius:8px;transition:transform .15s}
+.racks button:hover{transform:translateY(-2px);box-shadow:inset 0 0 0 2px #86ccc5}
+.racks button[aria-pressed=true]{box-shadow:inset 0 0 0 3px #ffbd5a}
+@media(max-width:1020px){.mast nav{gap:15px}.mast .shell{gap:16px}.hero .intro{width:42%}.racks{padding:12px;gap:7px}.model{width:86%}}
+@media(max-width:860px){.mast nav a:first-child{display:none}.hero .shell{min-height:360px}.hero .actions{gap:9px}.hero .guide{font-size:14px}}
+@media(max-width:760px){
+.encounter{width:100%;top:0;transform:none;background:linear-gradient(transparent 75%,#080d1c),url(mob-elder_dragon.png) center 24%/100% auto no-repeat}
+.hero .shell{padding:42vw 0 30px;min-height:0}
+.hero .intro{width:100%}.caption{display:none}
+#screens .strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.strip a span{font-size:13px;padding:20px 8px 6px}
+.closet:not([hidden]){grid-template-columns:100%}
+.model{width:min(77%,300px)}.pick{margin-bottom:8px}
+.racks{padding:10px;max-width:440px;width:100%;margin:auto}
+}
+@media(prefers-reduced-motion:reduce){.racks button{transition:none}}
