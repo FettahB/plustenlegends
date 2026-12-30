@@ -1,20 +1,96 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Patch notes · Plus Ten Legends</title><meta name="description" content="What changed in characters, hunting, skills and the wardrobe from 1.0.3 to 1.0.5?">
+<title>Patch notes · 1.0.6 preview · Plus Ten Legends</title>
+<meta name="description" content="Preview 1.0.6 and browse earlier updates. War Valley EXP, auto-sell, bulk bank transfers and classic 2D costumes.">
+<meta property="og:title" content="Plus Ten Legends 1.0.6 · Patch preview">
+<meta property="og:description" content="Preview 1.0.6 and browse earlier updates. War Valley EXP, auto-sell, bulk bank transfers and classic 2D costumes.">
 <link rel="canonical" href="https://fettahb.github.io/plustenlegends/updates/">
 <link rel="alternate" hreflang="tr" href="https://fettahb.github.io/plustenlegends/tr/guncellemeler/">
 <link rel="alternate" hreflang="en" href="https://fettahb.github.io/plustenlegends/updates/">
 <meta property="og:image" content="https://fettahb.github.io/plustenlegends/assets/sancak-105.png">
-<link rel="icon" href="../assets/icon.png"><link rel="stylesheet" href="../assets/site.css"><link rel="stylesheet" href="../assets/updates.css">
+<link rel="icon" href="../assets/icon.png"><link rel="stylesheet" href="../assets/site.css"><link rel="stylesheet" href="../assets/updates.css?v=106">
 </head><body class="patch"><header class="mast"><div class="shell"><a class="brandlink" href="../"><img src="../assets/icon.png" width="36" height="36" alt="">Plus Ten Legends</a>
 
 <a class="switch" lang="tr" hreflang="tr" href="../tr/guncellemeler/"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 12h18"/></svg>Türkçe</a></div></header>
-<main class="shell"><h1>Patch notes</h1><p>What changed in characters, hunting, skills and the wardrobe from 1.0.3 to 1.0.5?</p><nav aria-label="Versions">
+<main class="shell"><h1>Patch notes</h1><p>Auto-sell in the Valley, bulk bank transfers and every costume in classic 2D.</p><nav id="versions" aria-label="Versions">
+<a href="#v1.0.6">1.0.6</a>
 <a href="#v1.0.5">1.0.5</a>
 <a href="#v1.0.4">1.0.4</a>
 <a href="#v1.0.3">1.0.3</a>
 </nav>
+<article id="v1.0.6" class="release106">
+<div class="cover">
+<div><p class="stamp">Preview <time datetime="2026-12-30">30 December 2026</time></p>
+<h2><span>1.0.6</span> War Valley and the shared bank</h2></div>
+<a class="squad" href="#looks" aria-label="Jump to classic 2D costumes">
+<span><img src="../assets/106/oni.png" alt="" width="384" height="96"></span>
+<span><img src="../assets/106/raven.png" alt="" width="384" height="96"></span>
+<span><img src="../assets/106/sakura.png" alt="" width="384" height="96"></span>
+<span><img src="../assets/106/moon.png" alt="" width="384" height="96"></span>
+</a></div>
+<p class="notice"><b>1.0.6 is not live yet.</b> These notes cover the development build. Details may change before release.</p>
+<div class="jump" role="navigation" aria-label="1.0.6 sections"><a href="#valley">Valley EXP</a><a href="#duels">Duels</a><a href="#hunting">Hunting</a><a href="#bank">Bank</a><a href="#looks">Costumes</a><a href="#fixes">Fixes</a></div>
+<h3 id="valley">How much EXP is a deeper hunt worth?</h3>
+<p>Beyond the center of War Valley, lower monster levels meant you could take more risks for less EXP. We kept the first three layers unchanged and raised EXP per kill in layers four and five. Each nation counts depth from its own base.</p>
+<table><caption>EXP per kill · Before the underdog bonus</caption>
+<thead><tr><th scope="col">Depth</th><th scope="col">1.0.5</th><th scope="col">1.0.6</th><th scope="col">Multiplier</th></tr></thead>
+<tbody>
+<tr><th scope="row">1</th><td>1,310</td><td>1,310</td><td>×1.27</td></tr>
+<tr><th scope="row">2</th><td>1,997</td><td>1,997</td><td>×1.70</td></tr>
+<tr><th scope="row">3</th><td>3,975</td><td>3,975</td><td>×3.00</td></tr>
+<tr><th scope="row">4</th><td>3,243</td><td>4,406</td><td>×3.75</td></tr>
+<tr><th scope="row">5</th><td>3,065</td><td>4,747</td><td>×4.60</td></tr>
+</tbody></table>
+<p>Tap an area to see EXP per kill, its multiplier and an estimate for the next hour. Tap again to travel. The estimate uses your current HP, potion supply and Genie’s potion threshold. If the monsters are likely to defeat you before the hour is up, the estimate stops there. Travel, duels and boss fights are excluded.</p>
+<p>The hunt screen will show the latest EXP gain separately from the EXP waiting for you when you return to base.</p>
+<h4>Auto-sell for the risky bag</h4>
+<ul>
+<li>Open <b>Risky bag → CZ auto-sell</b> or <b>CZ Genie</b>, select any combination of Normal, Magic and Rare, then tap Save. Each hero starts with the filter off. Your regular hunting filter stays the same.</li>
+<li>The filter applies to new monster drops, including offline hunts. It leaves existing items, bank contents, PvP loot and boss rewards alone.</li>
+<li>At 30 items, the existing overflow rule still sells new Normal, Magic and Rare drops even with the filter off. Craft, Unique and legendary drops stay in the bag.</li>
+</ul>
+<aside><b>Coins remain at risk until you reach base.</b> Auto-sale proceeds stay in the risky bag. You can lose some of them if you die on the way back. The offline report shows how many items sold and what they earned. The coin total already includes those proceeds.</aside>
+<h3 id="duels">Valley duels and world bosses</h3>
+<ul>
+<li><b>Preparation.</b> You’ll have 7.5 seconds to prepare, with a countdown for the final 3 seconds. Genie follows your settings whenever you skip a command.</li>
+<li><b>Opening hits.</b> Incoming damage is capped at 48% of maximum HP per round for the first two rounds and 65% per round after that. Multi-hit arrows and damage over time share the cap. If you enter a duel wounded, you start with your current HP.</li>
+<li><b>Archers and assassins.</b> Bows and crossbows use arrow skills. Backstab requires a dagger. We increased bow and crossbow damage against warriors and reduced the burst damage of daggers in duels. Your custom Genie skill order stays in place.</li>
+<li><b>Curse and healing.</b> A new Curse won’t reduce a Divine Heal or HP potion chosen in that same round. An existing Curse still applies. Genie makes decisions for both sides using the defenses in place at the start of the round.</li>
+<li><b>Duel summary.</b> See the opponent’s hardest hit and, if you lost, the finishing blow and the round it landed.</li>
+<li><b>World bosses.</b> All four Valley bosses will hit participants every 4 seconds, with a heavy attack every 20 seconds. Dagger damage against these bosses is now closer to that of bows of the same tier.</li>
+</ul>
+<p>These duel rules apply only in War Valley. Player damage calculations in the Arena are unchanged.</p>
+<h3 id="hunting">Hunting, map selection and damage numbers</h3>
+<p>We narrowed the gaps in hunting speed and HP potion use between similarly equipped heroes. Bows and daggers now have separate adjustments. After the second job change, STR and MP priest builds are also balanced separately.</p>
+<ul>
+<li>The map selector will estimate how many HP potions you need for 50 monsters and a boss. Level, job and potion warnings won’t block travel.</li>
+<li>Regular map unlocks, EXP per monster and drop rates are unchanged. Your hourly rewards can still change with your kill speed.</li>
+<li>Online damage numbers will follow confirmed combat records. Multiple hits and poison in the same round appear together. Pending attacks won’t show estimated damage.</li>
+<li>Coins earned by your other heroes, market proceeds and automatic mana potion purchases will no longer interrupt the active hero’s combat playback.</li>
+</ul>
+<h3 id="bank">Move multiple items through the shared bank</h3>
+<p>Open <b>Bag → Bank</b> and tap several items on the same side. A gold border marks each selected item. Your selection carries over between pages. Check the count on <b>Deposit</b> or <b>Withdraw</b> and move the whole selection in one go.</p>
+<div class="transfers"><a href="../assets/106/bank-en-store.png"><img class="store" loading="lazy" width="720" height="1280" src="../assets/106/bank-en-store.png" alt="28 items selected for deposit"><span>Deposit ↗</span></a>
+<a href="../assets/106/bank-en-take.png"><img class="take" loading="lazy" width="720" height="1280" src="../assets/106/bank-en-take.png" alt="3 items selected for withdrawal"><span>Withdraw ↗</span></a></div>
+<ul>
+<li><b>Select page</b> fills the available slots at the destination. <b>Clear page</b> deselects the current page. <b>Clear</b> resets the whole selection. Tapping an item on the opposite side switches direction and clears the previous selection.</li>
+<li>If another hero takes a selected item or fills the available space, the entire transfer stops. Pick again once the list refreshes.</li>
+</ul>
+<h3 id="looks">All 16 costumes and 4 wings in classic 2D</h3>
+<p>We added classic artwork for the 12 Sancak costumes. Switch between 2D and 3D in <b>Farm → Change map</b> and keep using the costumes and wings you own without paying again. Prices are unchanged. Costumes give no combat advantage.</p>
+<p>The lineup above shows Crimson Oni, Raven, Sakura and Moon Guard in classic 2D. In 3D we refined faces and armor details, as well as the way monsters wind up and recover from attacks.</p>
+<h3 id="fixes">Boss attempts, items and other fixes</h3>
+<ul>
+<li><b>Boss timer.</b> Free attempts and extras from gems or ads will be shown separately. Free attempts are used first. If you have 2 free attempts and 1 second left on the timer, buying an extra attempt and immediately beating a boss won’t reset the timer to 4 hours.</li>
+<li><b>Starter weapon.</b> A full bag won’t sell your starter pack weapon to make room. Protected drops go to your mailbox if there’s nothing eligible to sell. The weapon stays bound to the account even after a transfer through the bank.</li>
+<li><b>Monthly cards.</b> If you stack cards and refund one of them, only the unused time on that card will be removed. The remaining cards keep their time.</li>
+<li><b>Market.</b> If you owe gems after a refund, market proceeds will cover that balance first. You can spend the remainder.</li>
+<li><b>Arena.</b> Bots can no longer exceed level 83. Refreshing an invalid old opponent offer won’t cost a ticket.</li>
+<li><b>Reconnecting.</b> Fixed an issue that could lock server and hero selection after tapping Retry following a connection or version warning.</li>
+</ul>
+<a class="back" href="#versions">↑ Back to versions</a>
+</article>
 <article id="v1.0.5"><h2><span>1.0.5</span> Sancak, hunting and the wardrobe</h2>
 <strong>1.0.5 · 509806</strong>
 <p>Select several items in your bag to sell or dismantle together. Check the loot risk before enabling offline hunting in CZ.</p>

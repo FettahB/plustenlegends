@@ -22,3 +22,63 @@
 .patch figcaption{text-align:center;font-size:14px;margin-top:8px}
 .patch .back{display:inline-block;margin-top:38px}
 @media(max-width:440px){.patchbar{font-size:13px;gap:4px 10px}.patch .mast .shell{width:94%;gap:5px}.patch .switch{padding-left:6px}.patch .switch svg{display:none}.patch .brandlink{font-size:15px}}
+
+/* Release archive and 1.0.6 preview */
+.patch main nav{flex-wrap:wrap;scroll-margin-top:16px}
+.patch nav a:hover,.patch nav a:first-child{border-color:#b88548;color:#ffce82;background:#2a201e}
+.patch article.release106{margin-top:24px;padding-top:0;border:0}
+.release106 .cover{display:grid;grid-template-columns:1fr 44%;gap:10px;align-items:center;padding:26px 20px 26px 28px;isolation:isolate;position:relative;background:#102530;border:1px solid #40605f;border-radius:12px;overflow:hidden}
+.release106 .cover:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0f1b2a 0%,#10202ef5 33%,#0c192769 95%),linear-gradient(0deg,#091421d9,transparent 65%),url("valley.webp") center 58%/cover}
+.release106 .stamp{font-weight:700;color:#97ebd1;font-size:14px}
+.release106 time{color:#d2dbe6;font-weight:500;margin-left:9px}
+.release106 h2{margin-top:9px;text-wrap:balance}
+.release106 h2 span{display:block;font-variant-numeric:tabular-nums;font-size:1.24em}
+.release106 .squad{display:flex;align-items:end;isolation:isolate;position:relative;justify-content:center;min-width:0;margin-right:3px;border-radius:8px}
+.release106 .squad:before{content:"";position:absolute;width:100%;height:10%;bottom:0;background:#040b17b0;border-radius:50%;filter:blur(3px)}
+.squad span{display:block;flex:none;width:31%;aspect-ratio:1;overflow:hidden;position:relative;filter:drop-shadow(0 2px 1px #03071090)}
+.squad span+span{margin-left:-7%}
+.squad span:nth-child(odd){margin-bottom:3%;z-index:-1}
+.squad img{display:block;image-rendering:pixelated;height:auto;max-width:none;width:400%}
+@keyframes ptl-stance{to{transform:translateX(-100%)}}
+@media(prefers-reduced-motion:no-preference){
+ .squad:is(:hover,:focus-visible) img{animation:ptl-stance .92s steps(4,end) 3}
+}
+.release106 .notice{margin:17px 0 14px;color:#b5c2d7;font-size:16px}
+.release106 .notice b,.release106 li b,.release106 p b{color:#fff1d6;font-weight:650}
+.jump{display:flex;flex-wrap:wrap;gap:2px 18px;padding-bottom:14px;border-bottom:1px solid #34394b}
+.jump a{color:#91e1cb;font-weight:600;font-size:15px;padding:7px 0}
+.jump a:hover,.jump a:focus{color:#ffcc81;text-decoration:underline}
+.release106 h3{scroll-margin-top:24px;text-wrap:balance}
+.release106 h3:target{color:#ffcb80}
+.release106 h4{color:#ffce82;font-size:20px}
+.release106 p+p{margin-top:12px}
+.release106 table{width:100%;margin:20px 0;border-spacing:0;text-align:right;font-variant-numeric:tabular-nums;background:#121b2c;border-radius:8px;overflow:hidden}
+.release106 caption{text-align:left;color:#adbbd2;padding-bottom:9px;font-size:15px}
+.release106 th,.release106 td{padding:10px 16px}
+.release106 thead{background:#233047;color:#eff4ff}
+.release106 th:first-child{text-align:left}
+.release106 tbody :is(th,td){border-top:1px solid #273047}
+.release106 tbody tr:nth-last-child(-n+2){background:#122e32}
+.release106 tbody tr:nth-last-child(-n+2) td:nth-child(3){color:#99f6d8;font-weight:700}
+.release106 aside{margin:22px 0;padding:14px 18px;border-left:3px solid #ffbf60;background:#281f20;color:#ebdcca;line-height:1.6;border-radius:0 6px 6px 0}
+.release106 aside b{color:#ffc66c}
+.transfers{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:22px 0}
+.transfers a{background:#181e30;border:1px solid #374057;border-radius:9px;overflow:hidden;text-align:center;color:#ffc66c;font-size:15px}
+.transfers a:hover{border-color:#ffc66c}
+.transfers img{display:block;width:100%;height:auto;aspect-ratio:720/644;object-fit:cover;object-position:top}
+.transfers .store{object-position:bottom}
+.transfers .take{object-position:0 3%}
+.transfers span{display:block;padding:8px}
+@media(max-width:680px){
+ .patch main nav{gap:6px}
+ .patch main nav a{padding:9px 0;text-align:center;flex:1;font-size:14px}
+ .release106 .cover{grid-template-columns:100%;padding:18px 12px 12px;text-align:center;gap:16px}
+ .release106 .cover:before{background:linear-gradient(#0c192b 0%,#101d2dd6 40%,#0d162658 80%,#08121ee0),url("valley.webp") 65% 50%/cover}
+ .release106 h2 span{display:inline;font-size:1em;margin-right:3px}
+ .release106 .squad{width:min(93%,335px);margin:auto}
+ .release106 table{font-size:14px}
+ .release106 th,.release106 td{padding:10px 6px}
+ .transfers{gap:8px}
+ .transfers a{font-size:13px}
+ .transfers span{padding:7px 2px}
+}

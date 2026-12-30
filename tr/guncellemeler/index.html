@@ -1,20 +1,96 @@
 <!doctype html>
 <html lang="tr"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Güncelleme notları · Plus Ten Legends</title><meta name="description" content="1.0.3’ten 1.0.5’e karakterler, av, yetenekler ve gardıropta neler değişti?">
+<title>Güncelleme notları · 1.0.6 önizlemesi · Plus Ten Legends</title>
+<meta name="description" content="1.0.6 önizlemesi ve önceki sürümler. Savaş Vadisi’nde yeni TP değerleri, otomatik satış, toplu banka aktarımı ve 2D kostümler.">
+<meta property="og:title" content="Plus Ten Legends 1.0.6 · Güncelleme önizlemesi">
+<meta property="og:description" content="1.0.6 önizlemesi ve önceki sürümler. Savaş Vadisi’nde yeni TP değerleri, otomatik satış, toplu banka aktarımı ve 2D kostümler.">
 <link rel="canonical" href="https://fettahb.github.io/plustenlegends/tr/guncellemeler/">
 <link rel="alternate" hreflang="tr" href="https://fettahb.github.io/plustenlegends/tr/guncellemeler/">
 <link rel="alternate" hreflang="en" href="https://fettahb.github.io/plustenlegends/updates/">
 <meta property="og:image" content="https://fettahb.github.io/plustenlegends/assets/sancak-105.png">
-<link rel="icon" href="../../assets/icon.png"><link rel="stylesheet" href="../../assets/site.css"><link rel="stylesheet" href="../../assets/updates.css">
+<link rel="icon" href="../../assets/icon.png"><link rel="stylesheet" href="../../assets/site.css"><link rel="stylesheet" href="../../assets/updates.css?v=106">
 </head><body class="patch"><header class="mast"><div class="shell"><a class="brandlink" href="../"><img src="../../assets/icon.png" width="36" height="36" alt="">Plus Ten Legends</a>
 
 <a class="switch" lang="en" hreflang="en" href="../../updates/"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 12h18"/></svg>English</a></div></header>
-<main class="shell"><h1>Güncelleme notları</h1><p>1.0.3’ten 1.0.5’e karakterler, av, yetenekler ve gardıropta neler değişti?</p><nav aria-label="Sürümler">
+<main class="shell"><h1>Güncelleme notları</h1><p>Vadi’de otomatik satış, bankada toplu aktarım ve klasik 2D görünümde tüm kostümler.</p><nav id="versions" aria-label="Sürümler">
+<a href="#v1.0.6">1.0.6</a>
 <a href="#v1.0.5">1.0.5</a>
 <a href="#v1.0.4">1.0.4</a>
 <a href="#v1.0.3">1.0.3</a>
 </nav>
+<article id="v1.0.6" class="release106">
+<div class="cover">
+<div><p class="stamp">Önizleme <time datetime="2026-12-30">30 Aralık 2026</time></p>
+<h2><span>1.0.6</span> Savaş Vadisi ve ortak banka</h2></div>
+<a class="squad" href="#gorunum" aria-label="Klasik 2D kostümlerine git">
+<span><img src="../../assets/106/oni.png" alt="" width="384" height="96"></span>
+<span><img src="../../assets/106/raven.png" alt="" width="384" height="96"></span>
+<span><img src="../../assets/106/sakura.png" alt="" width="384" height="96"></span>
+<span><img src="../../assets/106/moon.png" alt="" width="384" height="96"></span>
+</a></div>
+<p class="notice"><b>1.0.6 henüz yayımlanmadı.</b> Bu notlar geliştirme sürümüne ait. Yayına kadar bazı ayrıntılar değişebilir.</p>
+<div class="jump" role="navigation" aria-label="1.0.6 bölümleri"><a href="#vadi">Vadi ve TP</a><a href="#duello">Düellolar</a><a href="#av">Normal av</a><a href="#banka">Banka</a><a href="#gorunum">Kostümler</a><a href="#duzeltmeler">Düzeltmeler</a></div>
+<h3 id="vadi">Savaş Vadisi’nde daha derine inmek ne kazandırıyor?</h3>
+<p>Merkezi geçtikten sonra yaratık seviyesi düştüğü için daha fazla risk alıp daha az TP kazanabiliyordun. İlk üç bölgenin ödüllerini koruduk. Dördüncü ve beşinci bölgede yaratık başına TP’yi artırdık. Derinlik her iki ulus için de kendi üssünden başlıyor.</p>
+<table><caption>Yaratık başına TP · Azınlık bonusu hariç</caption>
+<thead><tr><th scope="col">Derinlik</th><th scope="col">1.0.5</th><th scope="col">1.0.6</th><th scope="col">Çarpan</th></tr></thead>
+<tbody>
+<tr><th scope="row">1</th><td>1.310</td><td>1.310</td><td>×1,27</td></tr>
+<tr><th scope="row">2</th><td>1.997</td><td>1.997</td><td>×1,70</td></tr>
+<tr><th scope="row">3</th><td>3.975</td><td>3.975</td><td>×3,00</td></tr>
+<tr><th scope="row">4</th><td>3.243</td><td>4.406</td><td>×3,75</td></tr>
+<tr><th scope="row">5</th><td>3.065</td><td>4.747</td><td>×4,60</td></tr>
+</tbody></table>
+<p>Haritada bir bölgeye dokunduğunda yaratık başına TP’yi, çarpanı ve bir saatlik av tahminini göreceksin. İkinci dokunuşla yola çıkacaksın. Tahmin mevcut canını, iksir stokunu ve Genie’nin iksir eşiğini hesaba katıyor. Bir saat dolmadan yaratıklara yenilmen bekleniyorsa tahmin yalnızca o ana kadar kazanacağın TP’yi gösteriyor. Yolculuk, düello ve boss süreleri tahmine dahil değil.</p>
+<p>Av ekranında son kazandığın TP ile üsse döndüğünde karakterine eklenecek birikmiş TP ayrı görünecek.</p>
+<h4>Riskli çanta için otomatik satış</h4>
+<ul>
+<li><b>Riskli çanta → CZ otomatik satış</b> veya <b>CZ Genie</b> ekranında Normal, Büyülü ve Nadir eşyalardan hangilerini satacağını seçip Kaydet’e bas. Filtre her karakterde kapalı başlayacak. Normal av tercihlerin değişmeyecek.</li>
+<li>Seçimin yalnızca yeni av ganimetlerine uygulanacak. Çevrimdışı avda da çalışacak. Çantandaki mevcut eşyalar, banka, PvP ganimetleri ve boss ödülleri bu seçimin dışında kalacak.</li>
+<li>Çanta 30 eşyaya ulaştığında yeni Normal, Büyülü ve Nadir ganimetler filtre kapalı olsa bile eskisi gibi satılacak. Zanaat, Eşsiz ve efsanevi eşyalar otomatik satılmayacak.</li>
+</ul>
+<aside><b>Altın üsse kadar risk altında.</b> Satıştan gelen altın riskli çantanda kalacak. Üsse dönmeden ölürsen bir kısmını kaybedebilirsin. Çevrimdışı av raporunda satış tutarını ve satılan eşya sayısını göreceksin. Satış tutarı toplam altına dahil.</aside>
+<h3 id="duello">Vadi düelloları ve dünya bossları</h3>
+<ul>
+<li><b>Hazırlık süresi.</b> Düellodan önce 7,5 saniyen olacak. Son 3 saniyede geri sayımı göreceksin. Komut vermediğin turlarda Genie, ayarlarına göre hareket edecek.</li>
+<li><b>Tur başına hasar sınırı.</b> İlk iki turun her birinde azami canının en fazla %48’ini, sonraki turlarda ise %65’ini kaybedebileceksin. Çoklu oklar ve süreli hasar aynı sınıra dahil. Yaralı girdiğinde düelloya mevcut canınla başlayacaksın.</li>
+<li><b>Okçu ve suikastçı.</b> Yay ve arbaletle ok yetenekleri, hançerle Sırttan Bıçak kullanılacak. Okçunun savaşçıya karşı hasarını artırdık. Suikastçının tek turda verebildiği yüksek hasarı azalttık. Genie’de belirlediğin beceri sırası korunacak.</li>
+<li><b>Lanet ve şifa.</b> Aynı turda gelen yeni Lanet, o tur seçilen İlahi Şifa veya can iksirini azaltmayacak. Önceki turdan süren Lanet etkisini koruyacak. Genie de iki tarafın savunmasını tur başındaki durumuna göre değerlendirecek.</li>
+<li><b>Düello özeti.</b> Rakibinin en sert vuruşunu görebileceksin. Kaybettiğinde hangi turda, hangi darbeyle düştüğün de yazacak.</li>
+<li><b>Dünya bossları.</b> Vadi’deki dört boss, savaşa katılanlara 4 saniyede bir vuracak. Her 20 saniyede bir ağır saldırı gelecek. Hançer kullananların boss hasarını aynı seviyedeki yaylara yaklaştırdık.</li>
+</ul>
+<p>Bu düello kuralları Savaş Vadisi’ne özel. Arena’daki oyuncu savaşlarının hasar hesabı değişmedi.</p>
+<h3 id="av">Normal av, harita seçimi ve hasar</h3>
+<p>Benzer ekipman kullanan karakterlerin av hızları ve can iksiri tüketimleri arasındaki farkı azalttık. Yay ile hançeri, ikinci meslekten sonra da GÜÇ ve MP ağırlıklı rahipleri ayrı değerlendirdik.</p>
+<ul>
+<li>Harita seçiminde 50 yaratık ve bir boss için tahmini can iksiri ihtiyacını görebileceksin. Seviye, terfi ve iksir uyarıları haritaya geçmeni engellemeyecek.</li>
+<li>Normal avda haritaların açılma koşulları, yaratık başına TP ve eşya düşme oranları aynı kaldı. Kesim hızın değişirse saatlik kazancın da değişebilir.</li>
+<li>Çevrimiçi avda hasar sayıları sunucudan gelen vuruş kaydını takip edecek. Aynı turdaki çoklu vuruşlar ve zehir birlikte gösterilecek. Henüz doğrulanmamış vuruşlarda tahmini hasar çıkmayacak.</li>
+<li>Diğer karakterlerin kazandığı altın, pazar tahsilatı ve otomatik mana iksiri alımı artık aktif karakterin savaş kaydını kesmeyecek.</li>
+</ul>
+<h3 id="banka">Ortak bankada toplu aktarım</h3>
+<p><b>Çanta → Banka</b> ekranında aynı taraftan birden fazla eşyaya dokun. Altın çerçeveli seçimlerin sayfa değiştirsen de kalacak. Ardından <b>Bankaya koy</b> veya <b>Çantaya al</b> düğmesinde adedi kontrol edip hepsini tek seferde taşı.</p>
+<div class="transfers"><a href="../../assets/106/bank-tr-store.png"><img class="store" loading="lazy" width="720" height="1280" src="../../assets/106/bank-tr-store.png" alt="Bankaya koymak için seçilmiş 28 eşya"><span>Bankaya koy ↗</span></a>
+<a href="../../assets/106/bank-tr-take.png"><img class="take" loading="lazy" width="720" height="1280" src="../../assets/106/bank-tr-take.png" alt="Çantaya almak için seçilmiş 3 eşya"><span>Çantaya al ↗</span></a></div>
+<ul>
+<li><b>Sayfayı seç</b> hedefteki boş yer kadar eşya seçer. <b>Seçimi kaldır</b> yalnızca açık sayfadaki seçimleri, <b>Temizle</b> ise tüm seçimleri kaldırır. Karşı taraftan eşya seçmek aktarım yönünü değiştirir ve önceki seçimi kaldırır.</li>
+<li>Bu sırada başka bir karakter aynı eşyayı aldıysa veya yer kalmadıysa aktarımın tamamı durur. Liste yenilendiğinde tekrar seçim yapabilirsin.</li>
+</ul>
+<h3 id="gorunum">Klasik 2D’de de 16 kostüm ve 4 kanat</h3>
+<p>12 Sancak kostümünü klasik 2D görünüm için de çizdik. <b>Av → Harita değiştir</b> üzerinden 2D ile 3D arasında geçerken sahip olduğun kostümleri ve kanatları yeniden satın alman gerekmeyecek. Fiyatlar aynı kaldı. Kostümler savaş gücü vermiyor.</p>
+<p>Yukarıdaki Kızıl Oni, Kuzgun, Sakura ve Ay Muhafızı doğrudan oyundaki 2D çizimler. 3D’de karakterlerin yüz ve zırh ayrıntılarını, yaratıkların saldırıya hazırlanma ve vuruştan sonra toparlanma hareketlerini de elden geçirdik.</p>
+<h3 id="duzeltmeler">Boss hakları, eşyalar ve diğer düzeltmeler</h3>
+<ul>
+<li><b>Boss sayacı.</b> Ücretsiz haklarla elmas veya reklam yoluyla aldığın ek haklar ayrı gösterilecek. Önce ücretsiz hak kullanılacak. Örneğin 2 ücretsiz hakkın var ve üçüncüsüne 1 saniye kaldı. Ek hak alıp hemen bir boss kessen bile o 1 saniye korunacak.</li>
+<li><b>Başlangıç silahı.</b> Çanta dolunca yer açmak için paket silahın satılmayacak. Satılabilecek eşya yoksa yeni korumalı ganimet postana gidecek. Silahı ortak bankadan başka karakterine geçirsen de pazara koyamayacaksın.</li>
+<li><b>Aylık kart.</b> Üst üste aldığın kartlardan birini iade ettiğinde yalnızca o kartın kullanılmamış süresi düşülecek. Diğer kartın süresi korunacak.</li>
+<li><b>Pazar.</b> İadeden kalan elmas borcun varsa önce satış gelirinden bu borç düşülecek. Kalan elması harcayabileceksin.</li>
+<li><b>Arena.</b> Botların seviyesi artık 83’ü aşmayacak. Geçersiz bir eski rakip teklifini bilet kaybetmeden yenileyebileceksin.</li>
+<li><b>Yeniden giriş.</b> Bağlantı veya sürüm uyarısından sonra “Tekrar dene”ye bastığında sunucu ve karakter seçiminin kilitlenmesine yol açan hatayı düzelttik.</li>
+</ul>
+<a class="back" href="#versions">↑ Sürümlere dön</a>
+</article>
 <article id="v1.0.5"><h2><span>1.0.5</span> Sancak, av ve gardırop</h2>
 <strong>1.0.5 · 509806</strong>
 <p>Çantanda birden fazla eşyayı seçip tek seferde satabilir veya toza çevirebilirsin. CZ’de çevrimdışı avı açmadan önce ganimet riskini gözden geçir.</p>
